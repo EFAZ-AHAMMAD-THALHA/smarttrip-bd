@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('title', 'e-Ticket #' . $booking->booking_code . ' | Advance Travel')
+@section('title', 'e-Ticket #' . $booking->booking_code . ' | SmartTrip BD')
 
 @section('content')
 <div class="py-5 bg-slate-50">
@@ -46,7 +46,7 @@
                         <i class='bx bxs-compass'></i>
                     </div>
                     <div>
-                        <h4 class="fw-bold mb-0 text-white">Advance Travel & Tourism</h4>
+                        <h4 class="fw-bold mb-0 text-white">SmartTrip BD</h4>
                         <small class="text-white-50">Official Electronic Boarding Pass & Reservation Voucher</small>
                     </div>
                 </div>
@@ -69,7 +69,7 @@
                 </div>
                 <div>
                     <span class="badge {{ $booking->status === 'confirmed' ? 'badge-status-confirmed' : ($booking->status === 'cancelled' ? 'badge-status-cancelled' : 'badge-status-pending') }} badge-pill">
-                        STATUS: {{ strtoupper($booking->status) }}
+                        STATUS: {{ ['pending' => 'ON HOLD - AWAITING PAYMENT', 'expired' => 'HOLD EXPIRED'][$booking->status] ?? strtoupper($booking->status) }}
                     </span>
                 </div>
             </div>
@@ -117,7 +117,7 @@
 
                             <div class="col-12">
                                 <span class="text-secondary small fw-bold text-uppercase d-block">Package / Operator Service</span>
-                                <div class="fw-bold text-dark mt-1">{{ $booking->package_title ?? 'Advance Travel Intercity Express' }}</div>
+                                <div class="fw-bold text-dark mt-1">{{ $booking->package_title ?? 'SmartTrip Intercity Express' }}</div>
                             </div>
                         </div>
 
@@ -184,7 +184,7 @@
             <div class="p-4 bg-light text-center">
                 <div class="barcode-strip mx-auto mb-2" style="max-width: 480px;"></div>
                 <div class="font-monospace text-secondary small">
-                    *{{ $booking->booking_code }}* • ISSUED BY ADVANCE TRAVEL & TOURISM BANGLADESH
+                    *{{ $booking->booking_code }}* • ISSUED BY SMARTTRIP BD, BANGLADESH
                 </div>
             </div>
         </div>

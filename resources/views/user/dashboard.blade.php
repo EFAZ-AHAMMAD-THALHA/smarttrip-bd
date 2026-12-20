@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('title', 'My Bookings & Travel Dashboard | Advance Travel')
+@section('title', 'My Bookings & Travel Dashboard | SmartTrip BD')
 
 @section('content')
 <div class="py-5 bg-slate-50" style="min-height: calc(100vh - 160px);">
@@ -164,6 +164,10 @@
                                                 <td>
                                                     @if($b->payment_status === 'paid')
                                                         <span class="badge badge-status-confirmed badge-pill">Paid ✅</span>
+                                                    @elseif($b->isOnHold())
+                                                        <span class="badge badge-status-pending badge-pill" title="Seats held until {{ $b->hold_expires_at->format('h:i A') }}">
+                                                            On hold · {{ max(1, (int) ceil($b->holdSecondsLeft() / 60)) }} min left
+                                                        </span>
                                                     @else
                                                         <span class="badge badge-status-pending badge-pill">Unpaid ⏳</span>
                                                     @endif
@@ -176,7 +180,7 @@
 
                                                         @if($b->payment_status !== 'paid')
                                                             <a href="{{ route('payment.checkout', $b->id) }}" class="btn btn-sm btn-primary-gradient rounded-pill px-2.5 fw-semibold">
-                                                                Pay ৳
+                                                                {{ $b->isOnHold() ? 'Pay now' : 'Pay ৳' }}
                                                             </a>
                                                         @endif
 
@@ -330,7 +334,11 @@
                                                 <td>{{ \Carbon\Carbon::parse($b->journey_date ?? $b->check_in_date)->format('M d, Y') }}</td>
                                                 <td class="fw-bold">৳{{ number_format($b->total_price, 2) }}</td>
                                                 <td>
-                                                    <span class="badge badge-status-cancelled badge-pill">Cancelled</span>
+                                                    @if($b->status === \App\Models\Booking::STATUS_EXPIRED)
+                                                        <span class="badge bg-light text-secondary border badge-pill">Hold expired</span>
+                                                    @else
+                                                        <span class="badge badge-status-cancelled badge-pill">Cancelled</span>
+                                                    @endif
                                                 </td>
                                                 <td>
                                                     @if($b->refund_status === 'approved' || $b->refund_status === 'refunded')

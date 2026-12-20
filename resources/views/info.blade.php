@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('title', 'About Project & Team | Advance Travel & Tourism')
+@section('title', 'About the Project | SmartTrip BD')
 
 @section('content')
 
@@ -18,9 +18,9 @@
             <span class="badge bg-primary-subtle text-primary border border-primary-subtle rounded-pill px-3 py-1.5 fw-bold text-uppercase mb-2">
                 University Capstone Project Showcase
             </span>
-            <h1 class="display-6 fw-bold mb-2">Advance Travel & Tourism Platform</h1>
+            <h1 class="display-6 fw-bold mb-2">SmartTrip BD Platform</h1>
             <p class="text-secondary small">
-                An intelligent, multi-modal web engineering project engineered by students of the Department of Computer Science & Engineering, Sonargaon University.
+                A smart, multi-modal travel booking platform developed as a final-year project in the Department of Computer Science & Engineering, Sonargaon University.
             </p>
         </div>
 
@@ -36,7 +36,7 @@
                     </div>
 
                     <p class="text-secondary" style="line-height: 1.7;">
-                        <strong>Advance Travel & Tourism</strong> was developed to modernize transportation booking systems across Bangladesh. The platform unites intercity luxury bus fleets, intercity express railway services, and all-inclusive guided tour packages into a single unified portal.
+                        <strong>SmartTrip BD</strong> was developed to modernize transportation booking systems across Bangladesh. The platform unites intercity luxury bus fleets, intercity express railway services, and all-inclusive guided tour packages into a single unified portal.
                     </p>
 
                     <p class="text-secondary" style="line-height: 1.7;">
@@ -52,7 +52,7 @@
                             <i class='bx bxl-php me-1'></i>PHP 8.2+
                         </span>
                         <span class="badge bg-danger-subtle text-danger border border-danger-subtle rounded-pill px-3 py-1.5 fw-semibold">
-                            <i class='bx bxl-laravel me-1'></i>Laravel 12 MVC
+                            <i class='bx bx-code-block me-1'></i>Laravel 12 MVC
                         </span>
                         <span class="badge bg-primary-subtle text-primary border border-primary-subtle rounded-pill px-3 py-1.5 fw-semibold">
                             <i class='bx bxl-bootstrap me-1'></i>Bootstrap 5.3
@@ -109,75 +109,43 @@
             </div>
         </div>
 
-        <!-- Project Engineering Team Cards -->
+        <!-- Developer Profile -->
         <div class="mb-5">
             <div class="text-center mb-4">
-                <span class="badge badge-pill badge-bus mb-2">Contributors</span>
-                <h3 class="fw-bold mb-1">Project Development Team</h3>
-                <p class="text-secondary small">Department of Computer Science & Engineering, Section 27M2</p>
+                <span class="badge badge-pill badge-bus mb-2">Developer</span>
+                <h3 class="fw-bold mb-1">Project Developer</h3>
+                <p class="text-secondary small">Department of Computer Science & Engineering, Sonargaon University</p>
             </div>
 
-            <div class="row g-4">
-                <!-- Member 1 -->
-                <div class="col-lg-4 col-md-6">
-                    <div class="travel-card text-center p-4">
-                        <div class="mx-auto mb-3" style="width: 120px; height: 120px;">
-                            <img src="{{ asset('assets/files/misty.jpeg') }}" 
-                                 class="rounded-circle shadow-sm border border-3 border-primary w-100 h-100 object-fit-cover" 
-                                 alt="Md. Amir Shorif Misty"
-                                 onerror="this.src='https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=400&q=80'">
-                        </div>
-                        <span class="badge bg-primary-subtle text-primary rounded-pill px-3 py-1 small fw-bold mb-2">Full-Stack Developer</span>
-                        <h5 class="fw-bold text-dark mb-1">Md. Amir Shorif Misty</h5>
-                        <div class="text-secondary small mb-1"><strong>ID:</strong> CSE-2203027142</div>
-                        <div class="text-secondary small mb-3">Sec: 27M2, Dept. of CSE</div>
-                        <div class="d-flex justify-content-center gap-2">
-                            <span class="badge bg-light text-secondary border px-2.5 py-1 small">Architecture</span>
-                            <span class="badge bg-light text-secondary border px-2.5 py-1 small">Controllers</span>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Member 2 -->
-                <div class="col-lg-4 col-md-6">
-                    <div class="travel-card text-center p-4">
-                        <div class="mx-auto mb-3" style="width: 120px; height: 120px;">
-                            <img src="{{ asset('assets/files/rakib.jpeg') }}" 
-                                 class="rounded-circle shadow-sm border border-3 border-info w-100 h-100 object-fit-cover" 
-                                 alt="Md. Abdur Rakib"
-                                 onerror="this.src='https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=400&q=80'">
-                        </div>
-                        <span class="badge bg-info-subtle text-info rounded-pill px-3 py-1 small fw-bold mb-2">Database & Security</span>
-                        <h5 class="fw-bold text-dark mb-1">Md. Abdur Rakib</h5>
-                        <div class="text-secondary small mb-1"><strong>ID:</strong> CSE-2203027141</div>
-                        <div class="text-secondary small mb-3">Sec: 27M2, Dept. of CSE</div>
-                        <div class="d-flex justify-content-center gap-2">
-                            <span class="badge bg-light text-secondary border px-2.5 py-1 small">Database Schema</span>
-                            <span class="badge bg-light text-secondary border px-2.5 py-1 small">Auth Logic</span>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Member 3 -->
-                <div class="col-lg-4 col-md-6">
-                    <div class="travel-card text-center p-4">
-                        <div class="mx-auto mb-3" style="width: 120px; height: 120px;">
-                            <img src="{{ asset('assets/files/thalha.jpeg') }}" 
-                                 class="rounded-circle shadow-sm border border-3 border-warning w-100 h-100 object-fit-cover" 
+            <div class="row justify-content-center">
+                <div class="col-lg-5 col-md-7">
+                    <div class="travel-card text-center p-4 p-md-5">
+                        <div class="mx-auto mb-3" style="width: 132px; height: 132px;">
+                            <img src="{{ asset('assets/files/thalha.jpeg') }}"
+                                 class="rounded-circle shadow-sm border border-3 border-primary w-100 h-100 object-fit-cover"
                                  alt="Md. Efaz Ahammad Thalha"
                                  onerror="this.src='https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=400&q=80'">
                         </div>
-                        <span class="badge bg-warning-subtle text-warning-emphasis rounded-pill px-3 py-1 small fw-bold mb-2">Frontend & UI/UX</span>
-                        <h5 class="fw-bold text-dark mb-1">Md. Efaz Ahammad Thalha</h5>
+                        <span class="badge bg-primary-subtle text-primary rounded-pill px-3 py-1 small fw-bold mb-2 align-self-center">Full-Stack Developer</span>
+                        <h4 class="fw-bold text-dark mb-1">Md. Efaz Ahammad Thalha</h4>
                         <div class="text-secondary small mb-1"><strong>ID:</strong> CSE-2203027172</div>
-                        <div class="text-secondary small mb-3">Sec: 27M2, Dept. of CSE</div>
-                        <div class="d-flex justify-content-center gap-2">
-                            <span class="badge bg-light text-secondary border px-2.5 py-1 small">Blade Templates</span>
-                            <span class="badge bg-light text-secondary border px-2.5 py-1 small">Modern UI/UX</span>
+                        <div class="text-secondary small mb-3">Dept. of CSE, Sonargaon University</div>
+                        <div class="d-flex flex-wrap justify-content-center gap-2">
+                            <span class="badge bg-light text-secondary border px-2.5 py-1 small">Laravel Backend</span>
+                            <span class="badge bg-light text-secondary border px-2.5 py-1 small">Database Design</span>
+                            <span class="badge bg-light text-secondary border px-2.5 py-1 small">UI/UX & Blade</span>
+                            <span class="badge bg-light text-secondary border px-2.5 py-1 small">Booking & Payments</span>
                         </div>
                     </div>
                 </div>
             </div>
+
+            <!-- Acknowledgement -->
+            <p class="text-center text-secondary small mt-4 mb-0 mx-auto" style="max-width: 680px;">
+                <i class='bx bx-info-circle me-1'></i>
+                Acknowledgement: SmartTrip BD is a rebranded and extended version of an earlier CSE group project
+                developed with Md. Amir Shorif Misty and Md. Abdur Rakib.
+            </p>
         </div>
 
     </div>

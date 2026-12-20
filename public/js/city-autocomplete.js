@@ -1,5 +1,5 @@
 /**
- * Advance Travel & Tourism - City Autocomplete & Search Suggestions
+ * SmartTrip BD - City Autocomplete & Search Suggestions
  * High-performance, accessible dropdown suggestions for origin & destination inputs.
  */
 
@@ -44,7 +44,7 @@ function initCityAutocomplete() {
                 listContainer.innerHTML = `
                     <div class="p-3 text-center text-muted small">
                         <i class='bx bx-search-alt fs-5 d-block mb-1 opacity-50'></i>
-                        No destinations matching "${query}".
+                        No destinations matching "${String(query).replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]))}".
                     </div>
                 `;
                 return;

@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('title', 'SSLCommerz Payment Gateway | Advance Travel')
+@section('title', 'SSLCommerz Payment Gateway | SmartTrip BD')
 
 @section('content')
 <div class="py-5 bg-slate-50 d-flex align-items-center" style="min-height: calc(100vh - 160px);">
@@ -12,7 +12,7 @@
                     <span class="badge bg-warning text-dark fw-bold px-3 py-1 rounded-pill small">SSLCOMMERZ SANDBOX</span>
                     <span class="small text-white-50"><i class='bx bx-lock-alt'></i> 256-Bit Encrypted</span>
                 </div>
-                <h4 class="fw-bold mb-1">Advance Travel & Tourism</h4>
+                <h4 class="fw-bold mb-1">SmartTrip BD</h4>
                 <p class="mb-0 text-white-50 small">Official Payment Gateway Simulation</p>
             </div>
 
@@ -70,8 +70,7 @@
                     @csrf
                     <input type="hidden" name="tran_id" value="{{ $tran_id }}">
                     <input type="hidden" name="amount" value="{{ $amount }}">
-                    <input type="hidden" name="value_a" value="{{ $booking->id }}">
-                    <input type="hidden" name="value_b" value="{{ $booking->user_id }}">
+                    <input type="hidden" name="demo_sig" value="{{ $demo_sig }}">
                     <input type="hidden" name="card_type" value="VISA / bKash Online">
                     <button type="submit" class="btn btn-success w-100 py-3 rounded-3 fw-bold fs-5 shadow-sm d-flex align-items-center justify-content-center gap-2">
                         <i class='bx bxs-check-circle'></i>
@@ -83,8 +82,6 @@
                     @csrf
                     <input type="hidden" name="tran_id" value="{{ $tran_id }}">
                     <input type="hidden" name="amount" value="{{ $amount }}">
-                    <input type="hidden" name="value_a" value="{{ $booking->id }}">
-                    <input type="hidden" name="value_b" value="{{ $booking->user_id }}">
                     <button type="submit" class="btn btn-link text-danger w-100 text-decoration-none mt-2 small">
                         Cancel Transaction & Return
                     </button>

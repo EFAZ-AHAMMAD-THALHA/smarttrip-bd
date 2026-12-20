@@ -33,7 +33,8 @@
                 <select name="status" class="form-select form-select-sm">
                     <option value="all">All Statuses</option>
                     <option value="confirmed" {{ request('status') === 'confirmed' ? 'selected' : '' }}>Confirmed</option>
-                    <option value="pending" {{ request('status') === 'pending' ? 'selected' : '' }}>Pending</option>
+                    <option value="pending" {{ request('status') === 'pending' ? 'selected' : '' }}>On hold</option>
+                    <option value="expired" {{ request('status') === 'expired' ? 'selected' : '' }}>Hold expired</option>
                     <option value="completed" {{ request('status') === 'completed' ? 'selected' : '' }}>Completed</option>
                     <option value="cancelled" {{ request('status') === 'cancelled' ? 'selected' : '' }}>Cancelled</option>
                 </select>
@@ -110,6 +111,10 @@
                                     <span class="badge bg-danger px-2 py-0.5 rounded-pill">Cancelled</span>
                                 @elseif($booking->status === 'confirmed')
                                     <span class="badge bg-success px-2 py-0.5 rounded-pill">Confirmed</span>
+                                @elseif($booking->status === 'expired')
+                                    <span class="badge bg-secondary px-2 py-0.5 rounded-pill">Hold expired</span>
+                                @elseif($booking->status === 'pending')
+                                    <span class="badge bg-warning text-dark px-2 py-0.5 rounded-pill">On hold</span>
                                 @else
                                     <span class="badge bg-warning text-dark px-2 py-0.5 rounded-pill">{{ ucfirst($booking->status) }}</span>
                                 @endif

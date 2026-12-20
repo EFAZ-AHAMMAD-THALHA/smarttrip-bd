@@ -4,7 +4,9 @@ namespace App\Http\Controllers;
 
 use App\Models\Booking;
 use App\Models\Package;
+use App\Services\SeatHoldService;
 use Illuminate\Http\Request;
+use Illuminate\Validation\ValidationException;
 use Illuminate\Support\Str;
 use Illuminate\Support\Facades\DB;
 use Carbon\Carbon;
@@ -14,8 +16,11 @@ class BookingController extends Controller
     /**
      * Store a new booking (Strictly authenticated)
      */
-    public function store(Request $request)
+    public function store(Request $request, SeatHoldService $holds)
     {
+        // Free up seats from holds that ran out, so they can be booked again.
+        $holds->releaseExpired();
+
         // 1. Strict Server-Side Validation
         $request->validate([
             'firstname'        => 'required|string|max:100',
@@ -33,7 +38,7 @@ class BookingController extends Controller
             'from_city'        => 'nullable|string|max:100',
             'to_city'          => 'nullable|string|max:100',
             'package_id'       => 'nullable|exists:packages,id',
-            'package_price'    => 'nullable|numeric|min:50|max:100000',
+            'package_title'    => 'nullable|string|max:150',
             'additional'       => 'nullable|string|max:1000',
         ], [
             'journey_date.after_or_equal' => 'Booking date must be today or an upcoming date. Past dates are not permitted.',
@@ -42,6 +47,19 @@ class BookingController extends Controller
         ]);
 
         $seats = (int) $request->seats;
+
+        // Chosen seats must match the number of seats being paid for.
+        $seatList = SeatHoldService::parseSeats($request->selected_seats);
+        if ($seatList && count($seatList) !== $seats) {
+            return back()->withErrors([
+                'selected_seats' => 'You picked ' . count($seatList) . ' seat(s) on the map but asked for ' . $seats . '. Please make them match.',
+            ])->withInput();
+        }
+
+        // Limit unpaid bookings so one account cannot block a whole service.
+        if ($limitError = $this->unpaidLimitError($holds)) {
+            return back()->withErrors(['seats' => $limitError])->withInput();
+        }
 
         // 2. Verified Server-Side Pricing & Capacity Check (Zero Forgery & No Overselling)
         $package = null;
@@ -64,21 +82,10 @@ class BookingController extends Controller
                 $toCity = $request->filled('to_city') ? $request->to_city : ($package->to_location ?? $package->location ?? $toCity);
             }
         } else {
-            // Category standard base prices for custom tickets
-            $defaultPrices = [
-                'flight' => 3800.00,
-                'bus'    => 1200.00,
-                'train'  => 650.00,
-                'tour'   => 2500.00,
-            ];
-            $defaultPrice = $defaultPrices[$request->transport_type] ?? 1000.00;
-
-            if ($request->filled('package_price') && is_numeric($request->package_price) && $request->package_price >= 50) {
-                $unitPrice = (float) $request->package_price;
-            } else {
-                $unitPrice = $defaultPrice;
-            }
-            $title = $request->package_title ?? (ucfirst($request->transport_type) . ' Travel Ticket');
+            // Custom ticket: the price is always worked out here, never taken
+            // from the form or the link.
+            $title = $request->package_title ?: (ucfirst($request->transport_type) . ' Travel Ticket');
+            $unitPrice = \App\Support\TicketPricing::customUnitPrice($request->transport_type, $title);
         }
 
         $isRoundTrip = ($request->input('trip_mode') === 'roundtrip') || ($request->filled('return_date') && $request->input('trip_mode') !== 'oneway');
@@ -102,8 +109,8 @@ class BookingController extends Controller
         // Promo Code Validation & Application
         if ($request->filled('promo_code')) {
             $code = strtoupper(trim($request->promo_code));
-            if ($code === 'ADVANCE15') {
-                $appliedPromo = 'ADVANCE15';
+            if ($code === 'SMART15') {
+                $appliedPromo = 'SMART15';
                 $discountAmount = round($baseTotal * 0.15, 2);
             } elseif ($code === 'STUDENT2026') {
                 $appliedPromo = 'STUDENT2026';
@@ -119,14 +126,35 @@ class BookingController extends Controller
         // 3. Generate Unique Boarding Pass / Ticket Code
         $bookingCode = 'TKT-' . date('Y') . '-' . strtoupper(Str::random(6));
 
-        // Format seat string if provided
-        $selectedSeats = $request->filled('selected_seats') ? trim($request->selected_seats) : null;
+        // Normalise chosen seats ("a1 , A2" -> "A1, A2")
+        $selectedSeats = $seatList ? implode(', ', $seatList) : null;
 
         // 4. Save Booking record inside atomic transaction
         $booking = DB::transaction(function () use (
             $request, $package, $bookingCode, $returnDate, $fromCity, $toCity,
-            $seats, $selectedSeats, $appliedPromo, $discountAmount, $unitPrice, $totalPrice, $title
+            $seats, $seatList, $selectedSeats, $appliedPromo, $discountAmount, $unitPrice, $totalPrice, $title, $holds
         ) {
+            if ($package) {
+                // Lock the service row: two people booking the last seats at the
+                // same moment are handled one after the other, never both.
+                $package = Package::whereKey($package->id)->lockForUpdate()->first();
+
+                if ($package->available_seats < $seats) {
+                    throw ValidationException::withMessages([
+                        'seats' => "Sorry, only {$package->available_seats} seat(s) are currently available for this service.",
+                    ]);
+                }
+
+                if ($seatList) {
+                    $taken = $holds->conflictingSeats($package->id, $request->journey_date, $seatList);
+                    if ($taken) {
+                        throw ValidationException::withMessages([
+                            'selected_seats' => 'Seat(s) ' . implode(', ', $taken) . ' were just taken by another passenger. Please choose different seats.',
+                        ]);
+                    }
+                }
+            }
+
             $bookingRecord = Booking::create([
                 'user_id'          => auth()->id(),
                 'package_id'       => $package ? $package->id : null,
@@ -156,15 +184,16 @@ class BookingController extends Controller
                 'package_price'    => $unitPrice,
                 'package_title'    => $title,
                 'package_location' => $toCity,
-                'status'           => 'confirmed', // Confirmed booking
+                'status'           => Booking::STATUS_PENDING, // seats held until payment
+                'hold_expires_at'  => $holds->newHoldExpiry(),
                 'payment_status'   => 'unpaid',
                 'refund_status'    => 'none',
                 'special_notes'    => $request->additional,
                 'additional'       => $request->additional,
             ]);
 
-            // Deduct available seats if package attached
-            if ($package && $package->available_seats >= $seats) {
+            // Reserve the seats now; they come back if the hold expires.
+            if ($package) {
                 $package->decrement('available_seats', $seats);
             }
 
@@ -172,7 +201,7 @@ class BookingController extends Controller
         });
 
         // 5. Redirect straight to checkout/invoice page
-        $successMsg = "Ticket {$bookingCode} booked successfully!";
+        $successMsg = "Seats reserved for ticket {$bookingCode}. Complete payment within {$holds->holdMinutes()} minutes to confirm.";
         if ($discountAmount > 0) {
             $successMsg .= " Promo code {$appliedPromo} applied (৳" . number_format($discountAmount, 2) . " discount saved)!";
         }
@@ -184,8 +213,10 @@ class BookingController extends Controller
     /**
      * User Dashboard: View All Booked Tickets (Upcoming, Past, Cancelled)
      */
-    public function myBookings()
+    public function myBookings(SeatHoldService $holds)
     {
+        $holds->releaseExpired();
+
         $user = auth()->user();
         $today = Carbon::today()->toDateString();
 
@@ -195,7 +226,7 @@ class BookingController extends Controller
                 $q->where('journey_date', '>=', $today)
                   ->orWhere('check_in_date', '>=', $today);
             })
-            ->where('status', '!=', 'cancelled')
+            ->whereNotIn('status', [Booking::STATUS_CANCELLED, Booking::STATUS_EXPIRED])
             ->orderBy('journey_date', 'asc')
             ->get();
 
@@ -207,13 +238,13 @@ class BookingController extends Controller
                         ->orWhere('check_in_date', '<', $today);
                 })->orWhere('status', 'completed');
             })
-            ->where('status', '!=', 'cancelled')
+            ->whereNotIn('status', [Booking::STATUS_CANCELLED, Booking::STATUS_EXPIRED])
             ->orderBy('journey_date', 'desc')
             ->get();
 
-        // 3. Cancelled & Refund Tickets
+        // 3. Cancelled, Expired & Refund Tickets
         $cancelledBookings = Booking::where('user_id', $user->id)
-            ->where('status', 'cancelled')
+            ->whereIn('status', [Booking::STATUS_CANCELLED, Booking::STATUS_EXPIRED])
             ->latest()
             ->get();
 
@@ -265,23 +296,86 @@ class BookingController extends Controller
 
         $reason = $request->input('reason') ?: ($request->input('cancel_reason') ?: 'Cancelled by passenger');
 
-        DB::transaction(function () use ($booking, $reason) {
-            $booking->status = 'cancelled';
-            $booking->refund_status = ($booking->payment_status === 'paid') ? 'requested' : 'none';
-            $booking->cancellation_reason = $reason;
-            $booking->save();
-
-            // Restore seats
-            if ($booking->package_id) {
-                Package::where('id', $booking->package_id)->increment('available_seats', $booking->seats);
+        $cancelled = DB::transaction(function () use ($booking, $reason) {
+            // Lock the row and check again, so two cancel requests at the same
+            // moment cannot both return the seats.
+            $locked = Booking::whereKey($booking->id)->lockForUpdate()->first();
+            if (! $locked || ! $locked->canBeCancelled()) {
+                return false;
             }
+
+            $locked->status = Booking::STATUS_CANCELLED;
+            $locked->hold_expires_at = null;
+            $locked->refund_status = ($locked->payment_status === 'paid') ? 'requested' : 'none';
+            $locked->cancellation_reason = $reason;
+            $locked->save();
+
+            if ($locked->package_id) {
+                Package::where('id', $locked->package_id)->increment('available_seats', $locked->seats);
+            }
+
+            return true;
         });
+
+        if (! $cancelled) {
+            return back()->with('error', 'This ticket has already been cancelled.');
+        }
+
+        $booking->refresh();
 
         $msg = ($booking->payment_status === 'paid')
             ? 'Your booking has been cancelled and a refund request has been submitted to the admin team.'
             : 'Your booking has been cancelled successfully.';
 
         return back()->with('success', $msg);
+    }
+
+    /**
+     * Message explaining why the user cannot make another unpaid booking, or
+     * null when they can.
+     */
+    protected function unpaidLimitError(SeatHoldService $holds): ?string
+    {
+        $userId = auth()->id();
+
+        $activeHolds = Booking::where('user_id', $userId)
+            ->where('status', Booking::STATUS_PENDING)
+            ->where('hold_expires_at', '>', now())
+            ->count();
+
+        if ($activeHolds >= config('smarttrip.max_active_holds', 3)) {
+            return "You already have {$activeHolds} unpaid seat holds. Pay for or cancel one before booking more.";
+        }
+
+        $unpaidUpcoming = Booking::where('user_id', $userId)
+            ->whereIn('status', [Booking::STATUS_PENDING, Booking::STATUS_CONFIRMED])
+            ->where('payment_status', '!=', 'paid')
+            ->whereDate('journey_date', '>=', Carbon::today())
+            ->count();
+
+        if ($unpaidUpcoming >= config('smarttrip.max_unpaid_bookings', 5)) {
+            return "You have {$unpaidUpcoming} upcoming bookings that are not paid yet. Pay for or cancel some before booking more.";
+        }
+
+        return null;
+    }
+
+    /**
+     * Live seat map for a service on a date: sold seats and seats on hold.
+     * Public and anonymous: returns seat labels only, never passenger data.
+     */
+    public function seatMap(Request $request, SeatHoldService $holds)
+    {
+        $data = $request->validate([
+            'package_id' => 'required|integer|exists:packages,id',
+            'date'       => 'required|date',
+        ]);
+
+        $holds->releaseExpired();
+
+        $map = $holds->seatMap((int) $data['package_id'], Carbon::parse($data['date'])->toDateString());
+
+        return response()->json($map + ['hold_minutes' => $holds->holdMinutes()]);
     }
 
     /**

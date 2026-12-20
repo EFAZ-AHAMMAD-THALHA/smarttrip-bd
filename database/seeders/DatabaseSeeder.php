@@ -26,8 +26,8 @@ class DatabaseSeeder extends Seeder
             [
                 'name'              => 'System Administrator',
                 'phone'             => '01700000000',
-                'address'           => 'House 42, Road 11, Block D, Banani, Dhaka-1213',
-                'emergency_contact' => '01711223344',
+                'address'           => 'House 3, Road 3, Dhaka (demo address)',
+                'emergency_contact' => '01700000008',
                 'password'          => Hash::make('password123'),
                 'is_admin'          => true,
             ]
@@ -36,58 +36,58 @@ class DatabaseSeeder extends Seeder
         $traveler1 = User::updateOrCreate(
             ['email' => 'user@travel.com'],
             [
-                'name'              => 'Efaz Ahammad Thalha',
-                'phone'             => '01812345678',
-                'address'           => 'House 15, Sector 4, Uttara Model Town, Dhaka-1230',
-                'emergency_contact' => '01899887766',
+                'name'              => 'Jane Doe',
+                'phone'             => '01700000000',
+                'address'           => 'House 1, Road 1, Dhaka (demo address)',
+                'emergency_contact' => '01700000001',
                 'password'          => Hash::make('password123'),
                 'is_admin'          => false,
             ]
         );
 
         $traveler2 = User::updateOrCreate(
-            ['email' => 'tanvir.ahmed@gmail.com'],
+            ['email' => 'john.doe@example.com'],
             [
-                'name'              => 'Tanvir Ahmed',
-                'phone'             => '01712345678',
-                'address'           => 'Road 27, Dhanmondi R/A, Dhaka-1209',
-                'emergency_contact' => '01711002233',
+                'name'              => 'John Doe',
+                'phone'             => '01700000004',
+                'address'           => 'House 2, Road 2, Dhaka (demo address)',
+                'emergency_contact' => '01700000012',
                 'password'          => Hash::make('password123'),
                 'is_admin'          => false,
             ]
         );
 
         $traveler3 = User::updateOrCreate(
-            ['email' => 'nusrat.jahan@northsouth.edu'],
+            ['email' => 'mary.major@example.com'],
             [
-                'name'              => 'Nusrat Jahan',
-                'phone'             => '01823456789',
-                'address'           => 'Block G, Bashundhara R/A, Dhaka-1229',
-                'emergency_contact' => '01822334455',
+                'name'              => 'Mary Major',
+                'phone'             => '01700000002',
+                'address'           => 'House 6, Road 6, Dhaka (demo address)',
+                'emergency_contact' => '01700000011',
                 'password'          => Hash::make('password123'),
                 'is_admin'          => false,
             ]
         );
 
         $traveler4 = User::updateOrCreate(
-            ['email' => 'arif.hossain@brac.net'],
+            ['email' => 'richard.roe@example.com'],
             [
-                'name'              => 'Arif Hossain',
-                'phone'             => '01934567890',
-                'address'           => 'Commercial Area, Agrabad, Chattogram-4100',
-                'emergency_contact' => '01933445566',
+                'name'              => 'Richard Roe',
+                'phone'             => '01700000003',
+                'address'           => 'House 5, Road 5, Chattogram (demo address)',
+                'emergency_contact' => '01700000010',
                 'password'          => Hash::make('password123'),
                 'is_admin'          => false,
             ]
         );
 
         $traveler5 = User::updateOrCreate(
-            ['email' => 'sadia.islam@du.ac.bd'],
+            ['email' => 'alex.smith@example.com'],
             [
-                'name'              => 'Sadia Islam',
-                'phone'             => '01645678901',
-                'address'           => 'Curzon Hall Campus Area, Dhaka-1000',
-                'emergency_contact' => '01644556677',
+                'name'              => 'Alex Smith',
+                'phone'             => '01700000005',
+                'address'           => 'House 4, Road 4, Dhaka (demo address)',
+                'emergency_contact' => '01700000013',
                 'password'          => Hash::make('password123'),
                 'is_admin'          => false,
             ]
@@ -502,7 +502,7 @@ class DatabaseSeeder extends Seeder
 
 
         // -------------------------------------------------------------
-        // Booking Group 1: Primary Demo Traveler (Efaz Ahammad Thalha)
+        // Booking Group 1: Primary Demo Traveler (Jane Doe)
         // -------------------------------------------------------------
 
         // 1. FLIGHT: Biman Bangladesh BG-433 Dreamliner to Cox's Bazar (PAID via SSLCommerz bKash)
@@ -511,11 +511,11 @@ class DatabaseSeeder extends Seeder
             'package_id'       => $packageModels['Biman Bangladesh BG-433 Dreamliner']->id,
             'booking_code'     => 'TKT-2026-FL001',
             'transport_type'   => 'flight',
-            'passenger_name'   => 'Efaz Ahammad Thalha',
-            'firstname'        => 'Efaz',
-            'lastname'         => 'Thalha',
+            'passenger_name'   => 'Jane Doe',
+            'firstname'        => 'Jane',
+            'lastname'         => 'Doe',
             'email'            => 'user@travel.com',
-            'phone'            => '01812345678',
+            'phone'            => '01700000000',
             'journey_date'     => Carbon::tomorrow()->toDateString(),
             'check_in_date'    => Carbon::tomorrow()->toDateString(),
             'from_city'        => 'Dhaka',
@@ -526,7 +526,7 @@ class DatabaseSeeder extends Seeder
             'seats'            => 2,
             'selected_seats'   => '12A, 12B',
             'room_type'        => 'AC Business Class',
-            'promo_code'       => 'ADVANCE15',
+            'promo_code'       => 'SMART15',
             'discount_amount'  => 1440.00, // 15% off 9600
             'unit_price'       => 4800.00,
             'total_price'      => 8160.00,
@@ -555,11 +555,11 @@ class DatabaseSeeder extends Seeder
             'package_id'       => $packageModels['Green Line Paribahan Scania Double Decker Sleeper']->id,
             'booking_code'     => 'TKT-2026-BUS102',
             'transport_type'   => 'bus',
-            'passenger_name'   => 'Efaz Ahammad Thalha',
-            'firstname'        => 'Efaz',
-            'lastname'         => 'Thalha',
+            'passenger_name'   => 'Jane Doe',
+            'firstname'        => 'Jane',
+            'lastname'         => 'Doe',
             'email'            => 'user@travel.com',
-            'phone'            => '01812345678',
+            'phone'            => '01700000000',
             'journey_date'     => Carbon::today()->addDays(3)->toDateString(),
             'return_date'      => Carbon::today()->addDays(6)->toDateString(),
             'check_in_date'    => Carbon::today()->addDays(3)->toDateString(),
@@ -601,11 +601,11 @@ class DatabaseSeeder extends Seeder
             'package_id'       => $packageModels['Cox\'s Bazar Express (814) - AC Snigdha']->id,
             'booking_code'     => 'TKT-2026-TRN203',
             'transport_type'   => 'train',
-            'passenger_name'   => 'Efaz Ahammad Thalha',
-            'firstname'        => 'Efaz',
-            'lastname'         => 'Thalha',
+            'passenger_name'   => 'Jane Doe',
+            'firstname'        => 'Jane',
+            'lastname'         => 'Doe',
             'email'            => 'user@travel.com',
-            'phone'            => '01812345678',
+            'phone'            => '01700000000',
             'journey_date'     => Carbon::today()->addDays(5)->toDateString(),
             'check_in_date'    => Carbon::today()->addDays(5)->toDateString(),
             'from_city'        => 'Dhaka',
@@ -635,11 +635,11 @@ class DatabaseSeeder extends Seeder
             'package_id'       => $packageModels['Sajek Valley \'Kingdom of Clouds\' Eco-Resort & 4x4 Chander Gari (3D/2N)']->id,
             'booking_code'     => 'TKT-2026-TOU304',
             'transport_type'   => 'tour',
-            'passenger_name'   => 'Efaz Ahammad Thalha',
-            'firstname'        => 'Efaz',
-            'lastname'         => 'Thalha',
+            'passenger_name'   => 'Jane Doe',
+            'firstname'        => 'Jane',
+            'lastname'         => 'Doe',
             'email'            => 'user@travel.com',
-            'phone'            => '01812345678',
+            'phone'            => '01700000000',
             'journey_date'     => Carbon::today()->subDays(15)->toDateString(),
             'return_date'      => Carbon::today()->subDays(12)->toDateString(),
             'check_in_date'    => Carbon::today()->subDays(15)->toDateString(),
@@ -680,11 +680,11 @@ class DatabaseSeeder extends Seeder
             'package_id'       => $packageModels['Sonar Bangla Express (788) - AC Snigdha']->id,
             'booking_code'     => 'TKT-2026-TRN205',
             'transport_type'   => 'train',
-            'passenger_name'   => 'Efaz Ahammad Thalha',
-            'firstname'        => 'Efaz',
-            'lastname'         => 'Thalha',
+            'passenger_name'   => 'Jane Doe',
+            'firstname'        => 'Jane',
+            'lastname'         => 'Doe',
             'email'            => 'user@travel.com',
-            'phone'            => '01812345678',
+            'phone'            => '01700000000',
             'journey_date'     => Carbon::today()->subDays(30)->toDateString(),
             'check_in_date'    => Carbon::today()->subDays(30)->toDateString(),
             'from_city'        => 'Dhaka',
@@ -723,11 +723,11 @@ class DatabaseSeeder extends Seeder
             'package_id'          => $packageModels['Parabat Express (710) - AC Snigdha']->id,
             'booking_code'        => 'TKT-2026-REF406',
             'transport_type'      => 'train',
-            'passenger_name'      => 'Efaz Ahammad Thalha',
-            'firstname'           => 'Efaz',
-            'lastname'            => 'Thalha',
+            'passenger_name'      => 'Jane Doe',
+            'firstname'           => 'Jane',
+            'lastname'            => 'Doe',
             'email'               => 'user@travel.com',
-            'phone'               => '01812345678',
+            'phone'               => '01700000000',
             'journey_date'        => Carbon::today()->addDays(8)->toDateString(),
             'check_in_date'       => Carbon::today()->addDays(8)->toDateString(),
             'from_city'           => 'Dhaka',
@@ -767,11 +767,11 @@ class DatabaseSeeder extends Seeder
             'package_id'          => $packageModels['Shohagh Paribahan Scania Elite Business Class']->id,
             'booking_code'        => 'TKT-2026-REF407',
             'transport_type'      => 'bus',
-            'passenger_name'      => 'Efaz Ahammad Thalha',
-            'firstname'           => 'Efaz',
-            'lastname'            => 'Thalha',
+            'passenger_name'      => 'Jane Doe',
+            'firstname'           => 'Jane',
+            'lastname'            => 'Doe',
             'email'               => 'user@travel.com',
-            'phone'            => '01812345678',
+            'phone'            => '01700000000',
             'journey_date'        => Carbon::today()->subDays(2)->toDateString(),
             'check_in_date'       => Carbon::today()->subDays(2)->toDateString(),
             'from_city'           => 'Dhaka',
@@ -809,17 +809,17 @@ class DatabaseSeeder extends Seeder
         // Booking Group 2: Other Verified Travelers (Populating Admin Dashboard)
         // -------------------------------------------------------------
 
-        // 8. Tanvir Ahmed - US-Bangla Flight to Chattogram (TODAY - ACTIVE BOARDING)
+        // 8. John Doe - US-Bangla Flight to Chattogram (TODAY - ACTIVE BOARDING)
         $b8 = Booking::create([
             'user_id'          => $traveler2->id,
             'package_id'       => $packageModels['US-Bangla BS-141 Premium Express']->id,
             'booking_code'     => 'TKT-2026-FL008',
             'transport_type'   => 'flight',
-            'passenger_name'   => 'Tanvir Ahmed',
-            'firstname'        => 'Tanvir',
-            'lastname'         => 'Ahmed',
-            'email'            => 'tanvir.ahmed@gmail.com',
-            'phone'            => '01712345678',
+            'passenger_name'   => 'John Doe',
+            'firstname'        => 'John',
+            'lastname'         => 'Doe',
+            'email'            => 'john.doe@example.com',
+            'phone'            => '01700000004',
             'journey_date'     => Carbon::today()->toDateString(),
             'check_in_date'    => Carbon::today()->toDateString(),
             'from_city'        => 'Dhaka',
@@ -852,17 +852,17 @@ class DatabaseSeeder extends Seeder
             'raw_data'       => json_encode(['bank_tran_id' => 'AMEX-8812', 'card_brand' => 'American Express', 'val_id' => 'VAL_8812']),
         ]);
 
-        // 9. Tanvir Ahmed - Saint Martin Coral Island Escape (UPCOMING)
+        // 9. John Doe - Saint Martin Coral Island Escape (UPCOMING)
         $b9 = Booking::create([
             'user_id'          => $traveler2->id,
             'package_id'       => $packageModels['Saint Martin Coral Island Luxury Cruise & Beachfront Resort (3D/2N)']->id,
             'booking_code'     => 'TKT-2026-TOU009',
             'transport_type'   => 'tour',
-            'passenger_name'   => 'Tanvir Ahmed',
-            'firstname'        => 'Tanvir',
-            'lastname'         => 'Ahmed',
-            'email'            => 'tanvir.ahmed@gmail.com',
-            'phone'            => '01712345678',
+            'passenger_name'   => 'John Doe',
+            'firstname'        => 'John',
+            'lastname'         => 'Doe',
+            'email'            => 'john.doe@example.com',
+            'phone'            => '01700000004',
             'journey_date'     => Carbon::today()->addDays(7)->toDateString(),
             'return_date'      => Carbon::today()->addDays(10)->toDateString(),
             'check_in_date'    => Carbon::today()->addDays(7)->toDateString(),
@@ -897,17 +897,17 @@ class DatabaseSeeder extends Seeder
             'raw_data'       => json_encode(['bank_tran_id' => 'SCB-VISA-9921', 'card_brand' => 'Standard Chartered Visa', 'val_id' => 'VAL_9921']),
         ]);
 
-        // 10. Nusrat Jahan - Hanif Enterprise to Sylhet (STUDENT2026 Promo Applied)
+        // 10. Mary Major - Hanif Enterprise to Sylhet (STUDENT2026 Promo Applied)
         $b10 = Booking::create([
             'user_id'          => $traveler3->id,
             'package_id'       => $packageModels['Hanif Enterprise Volvo B11R AC Sleeper']->id,
             'booking_code'     => 'TKT-2026-BUS010',
             'transport_type'   => 'bus',
-            'passenger_name'   => 'Nusrat Jahan',
-            'firstname'        => 'Nusrat',
-            'lastname'         => 'Jahan',
-            'email'            => 'nusrat.jahan@northsouth.edu',
-            'phone'            => '01823456789',
+            'passenger_name'   => 'Mary Major',
+            'firstname'        => 'Mary',
+            'lastname'         => 'Major',
+            'email'            => 'mary.major@example.com',
+            'phone'            => '01700000002',
             'journey_date'     => Carbon::tomorrow()->toDateString(),
             'check_in_date'    => Carbon::tomorrow()->toDateString(),
             'from_city'        => 'Dhaka',
@@ -940,17 +940,17 @@ class DatabaseSeeder extends Seeder
             'raw_data'       => json_encode(['bank_tran_id' => 'BKASH-STU-8821', 'card_brand' => 'bKash', 'val_id' => 'VAL_8821']),
         ]);
 
-        // 11. Nusrat Jahan - Tourist Express (816) to Cox's Bazar (Cash on Boarding)
+        // 11. Mary Major - Tourist Express (816) to Cox's Bazar (Cash on Boarding)
         $b11 = Booking::create([
             'user_id'          => $traveler3->id,
             'package_id'       => $packageModels['Tourist Express (816) - AC Chair & Snigdha']->id,
             'booking_code'     => 'TKT-2026-TRN011',
             'transport_type'   => 'train',
-            'passenger_name'   => 'Nusrat Jahan',
-            'firstname'        => 'Nusrat',
-            'lastname'         => 'Jahan',
-            'email'            => 'nusrat.jahan@northsouth.edu',
-            'phone'            => '01823456789',
+            'passenger_name'   => 'Mary Major',
+            'firstname'        => 'Mary',
+            'lastname'         => 'Major',
+            'email'            => 'mary.major@example.com',
+            'phone'            => '01700000002',
             'journey_date'     => Carbon::today()->addDays(5)->toDateString(),
             'check_in_date'    => Carbon::today()->addDays(5)->toDateString(),
             'from_city'        => 'Dhaka',
@@ -973,17 +973,17 @@ class DatabaseSeeder extends Seeder
             'refund_status'    => 'none',
         ]);
 
-        // 12. Arif Hossain - Sundarbans UNESCO Mangrove Cruise (PAID via SSLCommerz)
+        // 12. Richard Roe - Sundarbans UNESCO Mangrove Cruise (PAID via SSLCommerz)
         $b12 = Booking::create([
             'user_id'          => $traveler4->id,
             'package_id'       => $packageModels['Sundarbans UNESCO Mangrove Cruise - Royal Bengal Tiger Safari (3D/2N)']->id,
             'booking_code'     => 'TKT-2026-TOU012',
             'transport_type'   => 'tour',
-            'passenger_name'   => 'Arif Hossain',
-            'firstname'        => 'Arif',
-            'lastname'         => 'Hossain',
-            'email'            => 'arif.hossain@brac.net',
-            'phone'            => '01934567890',
+            'passenger_name'   => 'Richard Roe',
+            'firstname'        => 'Richard',
+            'lastname'         => 'Roe',
+            'email'            => 'richard.roe@example.com',
+            'phone'            => '01700000003',
             'journey_date'     => Carbon::today()->addDays(10)->toDateString(),
             'return_date'      => Carbon::today()->addDays(13)->toDateString(),
             'check_in_date'    => Carbon::today()->addDays(10)->toDateString(),
@@ -1018,17 +1018,17 @@ class DatabaseSeeder extends Seeder
             'raw_data'       => json_encode(['bank_tran_id' => 'EBL-VISA-4412', 'card_brand' => 'Eastern Bank Visa Signature', 'val_id' => 'VAL_4412']),
         ]);
 
-        // 13. Arif Hossain - Desh Travels to Rajshahi (CANCELLED & PENDING REFUND)
+        // 13. Richard Roe - Desh Travels to Rajshahi (CANCELLED & PENDING REFUND)
         $b13 = Booking::create([
             'user_id'             => $traveler4->id,
             'package_id'          => $packageModels['Desh Travels Hyundai Universe Noble AC']->id,
             'booking_code'        => 'TKT-2026-REF013',
             'transport_type'      => 'bus',
-            'passenger_name'      => 'Arif Hossain',
-            'firstname'           => 'Arif',
-            'lastname'            => 'Hossain',
-            'email'               => 'arif.hossain@brac.net',
-            'phone'               => '01934567890',
+            'passenger_name'      => 'Richard Roe',
+            'firstname'           => 'Richard',
+            'lastname'            => 'Roe',
+            'email'               => 'richard.roe@example.com',
+            'phone'               => '01700000003',
             'journey_date'        => Carbon::today()->addDays(4)->toDateString(),
             'check_in_date'       => Carbon::today()->addDays(4)->toDateString(),
             'from_city'           => 'Dhaka',
@@ -1062,17 +1062,17 @@ class DatabaseSeeder extends Seeder
             'raw_data'       => json_encode(['bank_tran_id' => 'NAGAD-5519', 'card_brand' => 'Nagad', 'val_id' => 'VAL_5519']),
         ]);
 
-        // 14. Sadia Islam - Novoair Flight to Sylhet (PAID)
+        // 14. Alex Smith - Novoair Flight to Sylhet (PAID)
         $b14 = Booking::create([
             'user_id'          => $traveler5->id,
             'package_id'       => $packageModels['Novoair VQ-925 Sky Express']->id,
             'booking_code'     => 'TKT-2026-FL014',
             'transport_type'   => 'flight',
-            'passenger_name'   => 'Sadia Islam',
-            'firstname'        => 'Sadia',
-            'lastname'         => 'Islam',
-            'email'            => 'sadia.islam@du.ac.bd',
-            'phone'            => '01645678901',
+            'passenger_name'   => 'Alex Smith',
+            'firstname'        => 'Alex',
+            'lastname'         => 'Smith',
+            'email'            => 'alex.smith@example.com',
+            'phone'            => '01700000005',
             'journey_date'     => Carbon::today()->addDays(3)->toDateString(),
             'check_in_date'    => Carbon::today()->addDays(3)->toDateString(),
             'from_city'        => 'Dhaka',
@@ -1105,17 +1105,17 @@ class DatabaseSeeder extends Seeder
             'raw_data'       => json_encode(['bank_tran_id' => 'DBBL-NEXUS-9918', 'card_brand' => 'DBBL NexusPay', 'val_id' => 'VAL_9918']),
         ]);
 
-        // 15. Sadia Islam - Sreemangal Tea Capital Tour (PAID with VIVA500 Promo)
+        // 15. Alex Smith - Sreemangal Tea Capital Tour (PAID with VIVA500 Promo)
         $b15 = Booking::create([
             'user_id'          => $traveler5->id,
             'package_id'       => $packageModels['Sreemangal Tea Capital, Lawachara Rainforest & Seven-Layer Tea (2D/1N)']->id,
             'booking_code'     => 'TKT-2026-TOU015',
             'transport_type'   => 'tour',
-            'passenger_name'   => 'Sadia Islam',
-            'firstname'        => 'Sadia',
-            'lastname'         => 'Islam',
-            'email'            => 'sadia.islam@du.ac.bd',
-            'phone'            => '01645678901',
+            'passenger_name'   => 'Alex Smith',
+            'firstname'        => 'Alex',
+            'lastname'         => 'Smith',
+            'email'            => 'alex.smith@example.com',
+            'phone'            => '01700000005',
             'journey_date'     => Carbon::today()->addDays(12)->toDateString(),
             'return_date'      => Carbon::today()->addDays(14)->toDateString(),
             'check_in_date'    => Carbon::today()->addDays(12)->toDateString(),
@@ -1156,51 +1156,65 @@ class DatabaseSeeder extends Seeder
         ContactMessage::truncate();
 
         ContactMessage::create([
-            'name'    => 'Dr. Kazi M. Rahman',
-            'email'   => 'kazi.rahman@bracu.ac.bd',
-            'phone'   => '01711223344',
+            'name'    => 'Chris Lee',
+            'email'   => 'chris.lee@example.com',
+            'phone'   => '01700000008',
             'subject' => 'Group reservation for university study tour to Sylhet',
             'message' => 'We are organizing an educational field study trip to Ratargul Swamp Forest and Jaflong for 45 undergraduate architecture students. Could you provide a customized package with student discount and AC coach charter?',
         ]);
 
         ContactMessage::create([
-            'name'    => 'Farhan Chowdhury',
-            'email'   => 'farhan.hr@grameenphone.com',
-            'phone'   => '01713009988',
+            'name'    => 'Jordan Patel',
+            'email'   => 'jordan.patel@example.com',
+            'phone'   => '01700000007',
             'subject' => 'Corporate Annual Retreat for 65 Employees in Sajek Valley',
             'message' => 'Our department is planning our annual retreat to Sajek Valley in mid-November. We need cottage reservations for 65 persons, 4x4 Chander Gari military convoy coordination, and team-building bonfire arrangements.',
         ]);
 
         ContactMessage::create([
-            'name'    => 'Emily Watson',
-            'email'   => 'emily.watson.travel@gmail.com',
-            'phone'   => '+447911123456',
+            'name'    => 'Casey Brown',
+            'email'   => 'casey.brown@example.com',
+            'phone'   => '+447700900123',
             'subject' => 'Foreign Tourist e-Ticket Verification & Airport Pickup',
-            'message' => 'Hello Advance Travel team, I am visiting Bangladesh from the United Kingdom. Could you confirm if international passport numbers are valid for boarding pass verification on the Cox\'s Bazar Express (814) train?',
+            'message' => 'Hello SmartTrip BD team, I am visiting Bangladesh from the United Kingdom. Could you confirm if international passport numbers are valid for boarding pass verification on the Cox\'s Bazar Express (814) train?',
         ]);
 
         ContactMessage::create([
-            'name'    => 'Nusrat Jahan',
-            'email'   => 'nusrat.jahan@northsouth.edu',
-            'phone'   => '01823456789',
+            'name'    => 'Mary Major',
+            'email'   => 'mary.major@example.com',
+            'phone'   => '01700000002',
             'subject' => 'Saint Martin Island Ship Schedule & Luggage Allowance',
             'message' => 'Could you please confirm if Teknaf to Saint Martin ferry ship tickets are included in the 3-day island package, and what the permissible baggage allowance per passenger is?',
         ]);
 
         ContactMessage::create([
-            'name'    => 'Mohammad Asadullah',
-            'email'   => 'asadullah.chy@yahoo.com',
-            'phone'   => '01922334455',
+            'name'    => 'Morgan Davis',
+            'email'   => 'morgan.davis@example.com',
+            'phone'   => '01700000006',
             'subject' => 'Pet Policy on AC Sleeper Coach from Dhaka to Chattogram',
             'message' => 'I would like to inquire if small pets in certified travel carriers are permitted on the overnight Scania sleeper coach to Chattogram.',
         ]);
 
         ContactMessage::create([
-            'name'    => 'Sumaiya Akhter',
-            'email'   => 'sumaiya.akhter@gmail.com',
-            'phone'   => '01677889900',
+            'name'    => 'Sam Taylor',
+            'email'   => 'sam.taylor@example.com',
+            'phone'   => '01700000009',
             'subject' => 'Wheelchair Accessibility on Cox\'s Bazar Express (814)',
             'message' => 'My elderly father requires wheelchair assistance. Could you confirm if Kamalapur and Cox\'s Bazar oyster stations provide ramp access and dedicated porters for boarding the AC Snigdha coach?',
         ]);
+
+        // -------------------------------------------------------------
+        // Demo history for the analytics charts: spread the demo bookings
+        // over the last six months (fixed pattern, so every seed is the same).
+        // -------------------------------------------------------------
+        $monthOffsets = [5, 4, 4, 3, 3, 3, 2, 2, 1, 1, 1, 0, 0, 0, 0];
+        Booking::orderBy('id')->get()->values()->each(function (Booking $booking, int $i) use ($monthOffsets) {
+            $created = now()->startOfMonth()
+                ->subMonths($monthOffsets[$i % count($monthOffsets)])
+                ->addDays(($i * 3) % 25)
+                ->setTime(9 + ($i % 9), ($i * 7) % 60);
+
+            Booking::whereKey($booking->id)->update(['created_at' => $created, 'updated_at' => $created]);
+        });
     }
 }

@@ -5,10 +5,8 @@
             <!-- Brand & Mission -->
             <div class="col-lg-4 col-md-6">
                 <div class="d-flex align-items-center gap-2 mb-3">
-                    <div class="brand-icon-box">
-                        <i class='bx bxs-compass'></i>
-                    </div>
-                    <span class="fw-bold fs-4 text-white">Advance<span style="color: #38bdf8;">Travel</span></span>
+                    <img src="{{ asset('assets/files/logo.svg') }}" alt="SmartTrip BD" style="height: 40px; width: 40px;">
+                    <span class="fw-bold fs-4 text-white">SmartTrip<span style="color: #2dd4bf;"> BD</span></span>
                 </div>
                 <p class="small text-secondary pe-lg-4 mb-4" style="line-height: 1.6;">
                     The next-generation smart transportation and tourism platform in Bangladesh. Book intercity bus seats, express train journeys, and curated holiday packages with instant digital boarding passes and guaranteed refunds.
@@ -36,6 +34,7 @@
                     <li><a href="{{ url('/') }}">Home</a></li>
                     <li><a href="{{ route('explore') }}">Bus & Train Tickets</a></li>
                     <li><a href="{{ route('package') }}">Holiday Packages</a></li>
+                    <li><a href="{{ route('trip.finder') }}">Budget Trip Finder</a></li>
                     <li><a href="{{ route('locations') }}">Destinations</a></li>
                     <li><a href="{{ route('my.bookings') }}">My Bookings</a></li>
                     <li><a href="{{ route('info') }}">About Project</a></li>
@@ -54,18 +53,17 @@
                 </ul>
             </div>
 
-            <!-- Capstone Team & Support -->
+            <!-- Developer & Support -->
             <div class="col-lg-3 col-md-6">
-                <h6>Capstone Project Team</h6>
+                <h6>Project Developer</h6>
                 <ul class="list-unstyled small mb-3 text-secondary">
-                    <li class="mb-1"><i class='bx bx-user-circle me-1 text-info'></i>Md. Amir Shorif Misty</li>
-                    <li class="mb-1"><i class='bx bx-user-circle me-1 text-info'></i>Md. Abdur Rakib</li>
                     <li class="mb-1"><i class='bx bx-user-circle me-1 text-info'></i>Md. Efaz Ahammad Thalha</li>
+                    <li class="mb-1"><i class='bx bx-code-alt me-1 text-info'></i>Full-Stack Developer, Dept. of CSE</li>
                 </ul>
                 <div class="p-3 rounded-3" style="background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.08);">
                     <div class="small fw-bold text-white mb-1"><i class='bx bx-phone-call me-1 text-success'></i>24/7 Passenger Support</div>
                     <div class="small text-secondary">+880 1700-000000</div>
-                    <div class="small text-secondary">support@advancetravel.com</div>
+                    <div class="small text-secondary">support@smarttripbd.com</div>
                 </div>
             </div>
 
@@ -74,7 +72,9 @@
         <!-- Footer Bottom Bar -->
         <div class="footer-bottom d-flex flex-column flex-md-row justify-content-between align-items-center gap-3">
             <div class="text-secondary small">
-                © 2026 Advance Travel & Tourism System. All rights reserved. Capstone CSE Project.
+                © 2026 SmartTrip BD. All rights reserved.
+                <span class="mx-2 opacity-50">•</span><a href="{{ route('terms') }}" class="footer-legal-link">Terms</a>
+                <span class="mx-2 opacity-50">•</span><a href="{{ route('privacy') }}" class="footer-legal-link">Privacy</a>
             </div>
             <div class="d-flex align-items-center gap-3 text-secondary small">
                 <span class="badge bg-dark border border-secondary border-opacity-25 px-2 py-1">bKash</span>

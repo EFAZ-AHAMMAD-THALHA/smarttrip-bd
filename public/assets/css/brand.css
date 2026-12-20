@@ -1,0 +1,56 @@
+/* ==========================================================================
+   SMARTTRIP BD - BOOTSTRAP BRAND OVERRIDES (teal palette)
+   ========================================================================== */
+:root {
+  --bs-primary: #0d9488;
+  --bs-primary-rgb: 13, 148, 136;
+  --bs-primary-text-emphasis: #115e59;
+  --bs-primary-bg-subtle: #ccfbf1;
+  --bs-primary-border-subtle: #99f6e4;
+  --bs-link-color: #0d9488;
+  --bs-link-color-rgb: 13, 148, 136;
+  --bs-link-hover-color: #0f766e;
+  --bs-link-hover-color-rgb: 15, 118, 110;
+  --bs-focus-ring-color: rgba(13, 148, 136, 0.25);
+}
+.btn-primary {
+  --bs-btn-bg: #0d9488;
+  --bs-btn-border-color: #0d9488;
+  --bs-btn-hover-bg: #0f766e;
+  --bs-btn-hover-border-color: #0f766e;
+  --bs-btn-active-bg: #115e59;
+  --bs-btn-active-border-color: #115e59;
+  --bs-btn-disabled-bg: #0d9488;
+  --bs-btn-disabled-border-color: #0d9488;
+  --bs-btn-focus-shadow-rgb: 13, 148, 136;
+}
+.btn-outline-primary {
+  --bs-btn-color: #0d9488;
+  --bs-btn-border-color: #0d9488;
+  --bs-btn-hover-bg: #0d9488;
+  --bs-btn-hover-border-color: #0d9488;
+  --bs-btn-active-bg: #0f766e;
+  --bs-btn-active-border-color: #0f766e;
+  --bs-btn-focus-shadow-rgb: 13, 148, 136;
+}
+.form-control:focus, .form-select:focus {
+  border-color: #5eead4;
+  box-shadow: 0 0 0 0.25rem rgba(13, 148, 136, 0.2);
+}
+.form-check-input:checked {
+  background-color: #0d9488;
+  border-color: #0d9488;
+}
+.page-link { color: #0d9488; }
+.active > .page-link, .page-link.active { background-color: #0d9488; border-color: #0d9488; }
+.form-range::-webkit-slider-thumb { background-color: #0d9488; }
+.form-range::-webkit-slider-thumb:active { background-color: #5eead4; }
+.form-range::-moz-range-thumb { background-color: #0d9488; }
+.form-range::-moz-range-thumb:active { background-color: #5eead4; }
+.form-range:focus::-webkit-slider-thumb { box-shadow: 0 0 0 1px #fff, 0 0 0 0.25rem rgba(13, 148, 136, 0.25); }
+.nav-pills { --bs-nav-pills-link-active-bg: #0d9488; }
+.nav { --bs-nav-link-color: #0d9488; --bs-nav-link-hover-color: #0f766e; }
+.dropdown-menu { --bs-dropdown-link-active-bg: #0d9488; }
+.list-group { --bs-list-group-active-bg: #0d9488; --bs-list-group-active-border-color: #0d9488; }
+.progress, .progress-stacked { --bs-progress-bar-bg: #0d9488; }
+.text-bg-primary { background-color: #0d9488 !important; }

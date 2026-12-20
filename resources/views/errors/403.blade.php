@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('title', '403 - Access Denied | Advance Travel & Tourism')
+@section('title', '403 - Access Denied | SmartTrip BD')
 
 @section('content')
 <div class="py-5 bg-slate-50 d-flex align-items-center" style="min-height: calc(100vh - 200px);">

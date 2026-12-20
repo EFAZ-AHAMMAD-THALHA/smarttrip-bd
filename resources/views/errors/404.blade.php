@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('title', '404 - Page Not Found | Advance Travel & Tourism')
+@section('title', '404 - Page Not Found | SmartTrip BD')
 
 @section('content')
 <div class="py-5 bg-slate-50 d-flex align-items-center" style="min-height: calc(100vh - 200px);">

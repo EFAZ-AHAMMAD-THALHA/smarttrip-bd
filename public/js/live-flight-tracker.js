@@ -1,5 +1,5 @@
 /**
- * Advance Travel & Tourism - Live Flight & Fleet Tracker JS Engine
+ * SmartTrip BD - Live Flight & Fleet Tracker JS Engine
  * Handles dynamic AJAX status loading, search filtering, refresh action, and telemetry radar modal.
  */
 
@@ -39,7 +39,7 @@ document.addEventListener('DOMContentLoaded', function () {
                 currentFlightData = res.data;
                 renderFlightCards(res.data);
                 if (lastUpdatedLabel) {
-                    lastUpdatedLabel.innerHTML = `<i class='bx bx-time-five me-1'></i>Updated Live ${res.timestamp}`;
+                    lastUpdatedLabel.innerHTML = `<i class='bx bx-time-five me-1'></i>Updated ${res.timestamp}`;
                 }
             } else {
                 renderErrorState('Unable to load live flight telemetry.');
@@ -62,8 +62,8 @@ document.addEventListener('DOMContentLoaded', function () {
     function renderFlightCards(flights) {
         if (flights.length === 0) {
             statusContainer.innerHTML = `
-                <div class="p-4 text-center text-white-50 bg-white bg-opacity-10 rounded-3">
-                    <i class='bx bx-search-alt fs-2 mb-1 d-block text-warning'></i>
+                <div class="p-4 text-center fr-empty">
+                    <i class='bx bx-search-alt fs-2 mb-1 d-block'></i>
                     <div class="small fw-semibold">No matching flights or fleets found</div>
                     <div class="small opacity-75">Try searching another flight code (e.g. BG-401, BS-201)</div>
                 </div>
@@ -72,58 +72,35 @@ document.addEventListener('DOMContentLoaded', function () {
         }
 
         let html = '';
-        flights.forEach(flight => {
-            let badgeClass = 'badge-neon-success';
-            let statusIcon = 'bx-circle-quarter';
-            if (flight.status === 'BOARDING') {
-                badgeClass = 'badge-neon-warning';
-                statusIcon = 'bx-time';
-            } else if (flight.status === 'IN FLIGHT') {
-                badgeClass = 'badge-neon-info';
-                statusIcon = 'bx-paper-plane';
-            } else if (flight.status === 'DELAYED') {
-                badgeClass = 'badge-neon-danger';
-                statusIcon = 'bx-alarm-exclamation';
-            }
+        flights.slice(0, 3).forEach(flight => {
+            let statusClass = 'is-ontime';
+            if (flight.status === 'BOARDING') statusClass = 'is-boarding';
+            else if (flight.status === 'IN FLIGHT') statusClass = 'is-inflight';
+            else if (flight.status === 'DELAYED') statusClass = 'is-delayed';
 
             const isBookable = flight.is_bookable && flight.status !== 'BOARDING' && flight.status !== 'IN FLIGHT';
-            const actionButtonHtml = isBookable ? `
-                <a href="/booking?title=${encodeURIComponent(flight.airline + ' ' + flight.flight_number)}&from_location=${encodeURIComponent(flight.origin.split(' ')[0])}&to_location=${encodeURIComponent(flight.destination.split(' ')[0])}&price=${flight.price}&type=flight" class="btn btn-xs btn-success py-1 px-2.5 rounded-pill font-mono fw-bold" style="font-size: 0.72rem; box-shadow: 0 0 10px rgba(16, 185, 129, 0.3);">
-                    <i class='bx bx-check me-0.5'></i>Book
-                </a>
-            ` : `
-                <span class="badge bg-secondary bg-opacity-50 text-white-50 py-1 px-2.5 rounded-pill font-mono border border-white border-opacity-10" style="font-size: 0.7rem;" title="Booking closed past boarding time">
-                    <i class='bx bx-lock-alt me-0.5 text-warning'></i>Gate Closed
-                </span>
-            `;
+            const bookUrl = `/booking?title=${encodeURIComponent(flight.airline + ' ' + flight.flight_number)}&from_location=${encodeURIComponent(flight.origin.split(' ')[0])}&to_location=${encodeURIComponent(flight.destination.split(' ')[0])}&price=${flight.price}&type=flight`;
+            const actionButtonHtml = isBookable
+                ? `<a href="${bookUrl}" class="fr-btn fr-btn-book">Book</a>`
+                : `<span class="fr-closed" title="Booking closed past boarding time"><i class='bx bx-lock-alt'></i>Closed</span>`;
 
             html += `
-                <div class="flight-card-item p-3 rounded-3 mb-3 position-relative">
-                    <div class="d-flex justify-content-between align-items-center mb-1 text-white">
-                        <div>
-                            <div class="small text-info fw-bold d-flex align-items-center gap-1.5" style="font-size: 0.78rem;">
-                                <span class="beacon-dot"></span>
-                                <i class='bx bxs-plane-alt'></i> ${flight.flight_number} • ${flight.airline}
-                            </div>
-                            <div class="fw-bold fs-6 mt-1 text-white" style="letter-spacing: -0.01em;">${flight.origin} ➔ ${flight.destination}</div>
-                        </div>
-                        <div class="text-end">
-                            <div class="text-success fw-bold fs-6">৳${Number(flight.price).toLocaleString()}</div>
-                            <span class="badge ${badgeClass} rounded-pill px-2.5 py-1" style="font-size: 0.68rem;">
-                                <i class='bx ${statusIcon} me-0.5 align-middle'></i> ${flight.status}
-                            </span>
-                        </div>
+                <div class="fr-item">
+                    <div class="fr-row">
+                        <div class="fr-meta"><i class='bx bxs-plane-alt'></i>${flight.flight_number} · ${flight.airline}</div>
+                        <div class="fr-price">৳${Number(flight.price).toLocaleString()}</div>
                     </div>
-
-                    <div class="d-flex justify-content-between align-items-center text-white-50 small pt-2 mt-1 border-top border-white border-opacity-10" style="font-size: 0.76rem;">
-                        <div class="d-flex gap-3">
-                            <span><i class='bx bx-time text-info me-1'></i>Dep: ${flight.departure_time}</span>
-                            <span><i class='bx bx-door-open text-warning me-1'></i>Gate: ${flight.gate}</span>
+                    <div class="fr-row">
+                        <div class="fr-route">${flight.origin} <i class='bx bx-right-arrow-alt'></i> ${flight.destination}</div>
+                        <span class="fr-status ${statusClass}">${flight.status}</span>
+                    </div>
+                    <div class="fr-row fr-foot">
+                        <div class="fr-facts">
+                            <span><i class='bx bx-time-five'></i>${flight.departure_time}</span>
+                            <span><i class='bx bx-door-open'></i>Gate ${flight.gate}</span>
                         </div>
-                        <div class="d-flex gap-2 align-items-center">
-                            <button type="button" class="btn btn-xs btn-outline-info py-1 px-2.5 rounded-pill font-mono btn-track-flight" data-id="${flight.id}" style="font-size: 0.72rem; backdrop-filter: blur(4px);">
-                                <i class='bx bx-radar me-1'></i>Track Radar
-                            </button>
+                        <div class="fr-actions">
+                            <button type="button" class="fr-btn btn-track-flight" data-id="${flight.id}">Track</button>
                             ${actionButtonHtml}
                         </div>
                     </div>

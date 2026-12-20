@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('title', 'Ticket & QR Verification Portal | Advance Travel')
+@section('title', 'Ticket & QR Verification Portal | SmartTrip BD')
 
 @section('content')
 <div class="py-5 bg-slate-50">
@@ -51,6 +51,12 @@
                     @elseif($booking->status === 'cancelled')
                         <h4 class="fw-bold mb-1 text-danger">TICKET CANCELLED / VOID</h4>
                         <p class="small mb-0 text-danger-emphasis">This ticket has been officially cancelled. Boarding is not permitted.</p>
+                    @elseif($booking->status === 'pending')
+                        <h4 class="fw-bold mb-1 text-dark">SEATS ON HOLD - NOT YET VALID</h4>
+                        <p class="small mb-0 text-muted">Payment has not been completed yet. Boarding is not permitted until the ticket is confirmed.</p>
+                    @elseif($booking->status === 'expired')
+                        <h4 class="fw-bold mb-1 text-danger">HOLD EXPIRED / VOID</h4>
+                        <p class="small mb-0 text-danger-emphasis">This reservation was never paid and has expired. Boarding is not permitted.</p>
                     @elseif($booking->status === 'completed')
                         <h4 class="fw-bold mb-1 text-primary">JOURNEY COMPLETED</h4>
                         <p class="small mb-0 text-primary-emphasis">This ticket has already been utilized for completed travel.</p>
@@ -78,7 +84,14 @@
                         <div class="col-sm-6">
                             <span class="text-secondary small fw-bold text-uppercase d-block">Passenger Name</span>
                             <div class="fs-5 fw-bold text-dark mt-0.5">{{ $booking->passenger_name }}</div>
-                            <small class="text-muted"><i class='bx bx-phone me-1'></i>{{ $booking->phone }}</small>
+                            @php
+                                $canSeeContact = auth()->check() && ($booking->user_id === auth()->id() || auth()->user()->is_admin);
+                                $digits = preg_replace('/\D/', '', (string) $booking->phone);
+                                $maskedPhone = strlen($digits) >= 6
+                                    ? substr($digits, 0, 3) . str_repeat('•', max(strlen($digits) - 6, 2)) . substr($digits, -3)
+                                    : '•••';
+                            @endphp
+                            <small class="text-muted"><i class='bx bx-phone me-1'></i>{{ $canSeeContact ? $booking->phone : $maskedPhone }}</small>
                         </div>
 
                         <div class="col-sm-6">
@@ -145,7 +158,7 @@
                         <div class="d-flex align-items-center gap-2">
                             <i class='bx bx-check-double text-success fs-3'></i>
                             <div>
-                                <div class="fw-bold text-dark small">Digitally Verified via Advance Travel Cloud</div>
+                                <div class="fw-bold text-dark small">Digitally Verified via SmartTrip BD Cloud</div>
                                 <div class="text-secondary" style="font-size: 0.72rem;">Official registry lookup complete. All rights reserved.</div>
                             </div>
                         </div>
@@ -179,7 +192,7 @@
                 </div>
                 <h5 class="fw-bold text-dark mb-2">Scan QR or Search PNR Code</h5>
                 <p class="text-secondary small mb-0" style="max-width: 500px; margin: 0 auto;">
-                    Point your mobile device camera at any Advance Travel QR code to verify instantly, or enter the 12-character booking reference code in the search box above.
+                    Point your mobile device camera at any SmartTrip BD QR code to verify instantly, or enter the 12-character booking reference code in the search box above.
                 </p>
             </div>
         @endif

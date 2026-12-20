@@ -1,12 +1,46 @@
 @extends('layouts.app')
 
-@section('title', 'Booking Checkout & Payment | Advance Travel')
+@section('title', 'Booking Checkout & Payment | SmartTrip BD')
 
 @section('content')
 <div class="py-5 bg-slate-50" style="min-height: calc(100vh - 160px);">
     <div class="container-xl" style="max-width: 780px;">
 
         @if(isset($booking))
+
+        @if($booking->isOnHold())
+        <!-- Seat Hold Countdown -->
+        <div class="hold-timer p-3 p-md-4 mb-4 d-flex flex-wrap align-items-center gap-3" id="holdTimer"
+             data-seconds-left="{{ $booking->holdSecondsLeft() }}"
+             data-hold-seconds="{{ config('smarttrip.hold_minutes') * 60 }}">
+            <div class="brand-icon-box flex-shrink-0" style="width: 48px; height: 48px; font-size: 1.5rem;">
+                <i class='bx bx-time-five'></i>
+            </div>
+            <div class="flex-grow-1" style="min-width: 220px;">
+                <div class="fw-bold text-dark">Your seats are on hold</div>
+                <div class="small text-secondary">
+                    Complete payment before the timer ends, or the seats go back on sale.
+                </div>
+                <div class="progress rounded-pill mt-2" role="progressbar" aria-label="Hold time left">
+                    <div class="progress-bar rounded-pill" id="holdProgress" style="width: 100%"></div>
+                </div>
+            </div>
+            <div class="text-center">
+                <div class="hold-clock" id="holdClock" aria-live="polite">--:--</div>
+                <div class="small text-secondary">min left</div>
+            </div>
+        </div>
+        @elseif($booking->status === \App\Models\Booking::STATUS_EXPIRED)
+        <div class="alert alert-warning border-0 rounded-4 p-4 mb-4 d-flex gap-3 align-items-start">
+            <i class='bx bx-time fs-2'></i>
+            <div>
+                <div class="fw-bold">This seat hold has expired</div>
+                <div class="small mb-2">Payment was not completed in time, so the seats were released for other passengers.</div>
+                <a href="{{ $booking->package_id ? route('booking', ['package_id' => $booking->package_id]) : route('explore') }}" class="btn btn-sm btn-primary-gradient rounded-pill px-3">Book again</a>
+            </div>
+        </div>
+        @endif
+
         <!-- Ticket Checkout Card -->
         <div class="bg-white rounded-4 border shadow-md overflow-hidden mb-4">
             <!-- Header -->
@@ -81,7 +115,8 @@
                 </div>
 
                 <!-- Payment Action Options -->
-                <div class="row g-3">
+                @if($booking->status !== \App\Models\Booking::STATUS_EXPIRED)
+                <div class="row g-3" id="paymentOptions">
                     <div class="col-md-7">
                         <form method="POST" action="{{ route('payment.pay') }}">
                             @csrf
@@ -109,6 +144,7 @@
                         </small>
                     </div>
                 </div>
+                @endif
 
             </div>
         </div>
@@ -136,3 +172,38 @@
     </div>
 </div>
 @endsection
+
+@push('scripts')
+<script>
+(function () {
+    const box = document.getElementById('holdTimer');
+    if (!box) { return; }
+
+    const total = parseInt(box.dataset.holdSeconds, 10) || 600;
+    const deadline = Date.now() + (parseInt(box.dataset.secondsLeft, 10) || 0) * 1000;
+    const clock = document.getElementById('holdClock');
+    const bar = document.getElementById('holdProgress');
+    const options = document.getElementById('paymentOptions');
+
+    function tick() {
+        const left = Math.max(0, Math.round((deadline - Date.now()) / 1000));
+        const m = String(Math.floor(left / 60)).padStart(2, '0');
+        const s = String(left % 60).padStart(2, '0');
+        clock.textContent = `${m}:${s}`;
+        bar.style.width = `${Math.min(100, (left / total) * 100)}%`;
+        box.classList.toggle('is-urgent', left <= 60);
+
+        if (left === 0) {
+            clearInterval(timer);
+            if (options) { options.style.opacity = '0.4'; options.style.pointerEvents = 'none'; }
+            clock.textContent = '00:00';
+            // Reload: the server releases the hold and shows the expired notice.
+            setTimeout(() => window.location.reload(), 1500);
+        }
+    }
+
+    const timer = setInterval(tick, 1000);
+    tick();
+})();
+</script>
+@endpush

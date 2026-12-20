@@ -3,19 +3,21 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>@yield('title', 'Admin Portal') | Advance Travel & Tourism</title>
+    <title>@yield('title', 'Admin Portal') | SmartTrip BD</title>
     
     <!-- Favicon -->
-    <link rel="icon" href="{{ asset('assets/files/logo.png') }}">
+    <link rel="icon" type="image/svg+xml" href="{{ asset('assets/files/logo.svg') }}">
 
     <!-- Google Fonts & Boxicons -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://unpkg.com/boxicons@latest/css/boxicons.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Poppins:wght@500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css">
     
     <!-- Bootstrap 5.3 -->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="{{ asset('assets/css/brand.css') }}">
+    <link rel="stylesheet" href="{{ asset('assets/css/theme.css') }}">
 
     <style>
         :root {
@@ -23,8 +25,8 @@
             --admin-bg: #f8fafc;
             --admin-dark: #0f172a;
             --admin-card-bg: #ffffff;
-            --admin-primary: #2563eb;
-            --admin-accent: #38bdf8;
+            --admin-primary: #0d9488;
+            --admin-accent: #2dd4bf;
         }
 
         body {
@@ -111,7 +113,7 @@
         .nav-link-admin.active {
             color: #ffffff;
             background: var(--admin-primary);
-            box-shadow: 0 4px 14px rgba(37, 99, 235, 0.35);
+            box-shadow: 0 4px 14px rgba(13, 148, 136, 0.35);
         }
 
         .nav-link-admin.active i {
@@ -221,12 +223,12 @@
         }
         .page-item.active .page-link {
             color: #ffffff !important;
-            background: linear-gradient(135deg, #2563eb, #3b82f6) !important;
-            border-color: #2563eb !important;
-            box-shadow: 0 4px 12px rgba(37, 99, 235, 0.35);
+            background: linear-gradient(135deg, #0d9488, #14b8a6) !important;
+            border-color: #0d9488 !important;
+            box-shadow: 0 4px 12px rgba(13, 148, 136, 0.35);
         }
         .page-item:not(.active):not(.disabled) .page-link:hover {
-            color: #1e40af;
+            color: #115e59;
             background-color: #f1f5f9;
             border-color: #cbd5e1;
             transform: translateY(-1px);
@@ -245,8 +247,8 @@
     <!-- Sidebar -->
     <aside class="admin-sidebar">
         <div class="sidebar-brand">
-            <img src="{{ asset('assets/files/logo.png') }}" alt="Logo">
-            <span>Advance Admin</span>
+            <img src="{{ asset('assets/files/logo.svg') }}" alt="Logo">
+            <span>SmartTrip Admin</span>
         </div>
 
         <div class="sidebar-menu">
@@ -255,6 +257,11 @@
             <a href="{{ route('admin.dashboard') }}" class="nav-link-admin {{ request()->routeIs('admin.dashboard') ? 'active' : '' }}">
                 <i class='bx bxs-dashboard'></i>
                 <span>Dashboard</span>
+            </a>
+
+            <a href="{{ route('admin.analytics') }}" class="nav-link-admin {{ request()->routeIs('admin.analytics') ? 'active' : '' }}">
+                <i class='bx bx-line-chart'></i>
+                <span>Analytics</span>
             </a>
 
             <a href="{{ route('packages.index') }}" class="nav-link-admin {{ request()->routeIs('packages.*') ? 'active' : '' }}">
@@ -288,9 +295,12 @@
                     <div class="fw-bold text-white text-truncate" style="font-size: 0.88rem;">{{ auth()->user()->name ?? 'Admin' }}</div>
                     <div class="text-muted text-truncate" style="font-size: 0.75rem;">Administrator</div>
                 </div>
-                <a href="{{ route('logout') }}" class="btn btn-sm btn-outline-danger border-0 text-white" title="Logout">
-                    <i class='bx bx-log-out fs-5'></i>
-                </a>
+                <form method="POST" action="{{ route('logout') }}" class="m-0">
+                    @csrf
+                    <button type="submit" class="btn btn-sm btn-outline-danger border-0 text-white" title="Logout" aria-label="Logout">
+                        <i class='bx bx-log-out fs-5'></i>
+                    </button>
+                </form>
             </div>
         </div>
     </aside>
@@ -315,7 +325,12 @@
                     <ul class="dropdown-menu dropdown-menu-end shadow-sm">
                         <li><a class="dropdown-item" href="{{ route('home') }}" target="_blank">🌐 Live Site</a></li>
                         <li><hr class="dropdown-divider"></li>
-                        <li><a class="dropdown-item text-danger" href="{{ route('logout') }}">🚪 Logout</a></li>
+                        <li>
+                            <form method="POST" action="{{ route('logout') }}" class="m-0">
+                                @csrf
+                                <button type="submit" class="dropdown-item text-danger">🚪 Logout</button>
+                            </form>
+                        </li>
                     </ul>
                 </div>
             </div>

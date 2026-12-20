@@ -1,9 +1,9 @@
 {
     "$schema": "https://getcomposer.org/schema.json",
-    "name": "laravel/laravel",
+    "name": "smarttripbd/smarttrip-bd",
     "type": "project",
-    "description": "The skeleton application for the Laravel framework.",
-    "keywords": ["laravel", "framework"],
+    "description": "SmartTrip BD: smart travel and ticket booking platform for Bangladesh.",
+    "keywords": ["laravel", "travel", "booking", "bangladesh"],
     "license": "MIT",
     "require": {
         "php": "^8.2",

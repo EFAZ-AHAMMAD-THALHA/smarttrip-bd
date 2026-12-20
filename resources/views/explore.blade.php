@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('title', 'Explore Bus, Train & Tour Tickets | Advance Travel')
+@section('title', 'Explore Bus, Train & Tour Tickets | SmartTrip BD')
 
 @section('content')
 <div class="py-5 bg-slate-50">

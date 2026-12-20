@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('title', 'Sign In | Advance Travel & Tourism')
+@section('title', 'Sign In | SmartTrip BD')
 
 @section('content')
 
@@ -9,7 +9,7 @@
         <div class="row justify-content-center">
             <div class="col-lg-5 col-md-8 col-sm-10">
 
-                <div class="bg-white rounded-4 border p-4 p-md-5 shadow-lg">
+                <div class="bg-white rounded-4 border p-4 p-md-5 shadow-lg auth-card">
                     <!-- Brand Icon & Title -->
                     <div class="text-center mb-4">
                         <div class="brand-icon-box mx-auto mb-3" style="width: 48px; height: 48px; font-size: 1.5rem;">

@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('title', 'Book Ticket & Tour Reservation | Advance Travel')
+@section('title', 'Book Ticket & Tour Reservation | SmartTrip BD')
 
 @section('content')
 <div class="py-5 bg-slate-50">
@@ -191,8 +191,8 @@
                                 <div class="alert alert-success border-0 shadow-xs rounded-3 p-3 mb-0 small d-flex align-items-center gap-2">
                                     <i class='bx bxs-check-shield text-success fs-4'></i>
                                     <div>
-                                        <strong class="text-dark">Return Ticket Included:</strong>
-                                        <span class="text-secondary" id="returnNoticeText">Your reservation includes guaranteed return journey transport back to origin.</span>
+                                        <strong class="text-dark">Trip Type:</strong>
+                                        <span class="text-secondary" id="returnNoticeText">One-way journey ticket.</span>
                                     </div>
                                 </div>
                             </div>
@@ -212,13 +212,13 @@
                             <div class="col-md-6">
                                 <label class="form-label">First Name <span class="text-danger">*</span></label>
                                 <input type="text" class="form-control" name="firstname"
-                                       value="{{ old('firstname', auth()->user() ? explode(' ', auth()->user()->name)[0] : '') }}" required placeholder="e.g. Tanvir">
+                                       value="{{ old('firstname', auth()->user() ? explode(' ', auth()->user()->name)[0] : '') }}" required placeholder="e.g. John">
                             </div>
 
                             <div class="col-md-6">
                                 <label class="form-label">Last Name</label>
                                 <input type="text" class="form-control" name="lastname"
-                                       value="{{ old('lastname', auth()->user() && count(explode(' ', auth()->user()->name)) > 1 ? explode(' ', auth()->user()->name)[1] : '') }}" placeholder="e.g. Ahmed">
+                                       value="{{ old('lastname', auth()->user() && count(explode(' ', auth()->user()->name)) > 1 ? explode(' ', auth()->user()->name)[1] : '') }}" placeholder="e.g. Doe">
                             </div>
 
                             <div class="col-md-6">
@@ -289,7 +289,8 @@
                             <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
                                 <div>
                                     <h6 class="fw-bold text-dark mb-0">Select Your Specific Seat(s)</h6>
-                                    <small class="text-secondary">Click on any available seat to reserve your preferred position.</small>
+                                    <small class="text-secondary">Click on any available seat. Seats are held for you for {{ config('smarttrip.hold_minutes') }} minutes while you pay.</small>
+                                    <div class="small mt-1" id="seatMapStatus" aria-live="polite"></div>
                                 </div>
                                 <!-- Seat Map Legend -->
                                 <div class="d-flex align-items-center gap-3 small">
@@ -302,8 +303,12 @@
                                         <span class="fw-semibold text-primary">Selected</span>
                                     </div>
                                     <div class="d-flex align-items-center gap-1.5">
+                                        <span class="seat-legend-box seat-held"></span>
+                                        <span class="text-muted">On hold</span>
+                                    </div>
+                                    <div class="d-flex align-items-center gap-1.5">
                                         <span class="seat-legend-box seat-booked"></span>
-                                        <span class="text-muted">Occupied</span>
+                                        <span class="text-muted">Sold</span>
                                     </div>
                                 </div>
                             </div>
@@ -329,7 +334,8 @@
                                 <div class="seat-grid d-flex flex-column gap-2" id="seatGridContainer">
                                     @php
                                         $rows = ['A', 'B', 'C', 'D', 'E', 'F', 'G', 'H', 'I', 'J'];
-                                        $occupiedSeats = ['A3', 'B2', 'C4', 'E1', 'G3', 'H2']; // authentic demo booked seats
+                                        // Sold and held seats are loaded live from /api/seat-map for the chosen date.
+                                        $occupiedSeats = [];
                                     @endphp
 
                                     @foreach($rows as $row)
@@ -406,7 +412,7 @@
                         <!-- Sample Demo Promo Pills for Examiner/User Convenience -->
                         <div class="d-flex flex-wrap gap-1 mt-2">
                             <span class="badge bg-light border text-secondary coupon-pill" onclick="fillPromo('STUDENT2026')">🎓 STUDENT2026 (-20%)</span>
-                            <span class="badge bg-light border text-secondary coupon-pill" onclick="fillPromo('ADVANCE15')">🚀 ADVANCE15 (-15%)</span>
+                            <span class="badge bg-light border text-secondary coupon-pill" onclick="fillPromo('SMART15')">🚀 SMART15 (-15%)</span>
                             <span class="badge bg-light border text-secondary coupon-pill" onclick="fillPromo('VIVA500')">🎁 VIVA500 (-৳500)</span>
                         </div>
                         <!-- Hidden input passed to server -->
@@ -493,6 +499,10 @@
 
 @push('scripts')
 <script>
+    // Text typed by the user (or put in a link) is escaped before it goes into HTML.
+    function escapeHtml(value) {
+        return String(value ?? '').replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
+    }
     let selectedSeats = [];
     let appliedPromo = null;
     let discountAmount = 0;
@@ -573,7 +583,7 @@
 
                 if (transportType === 'tour') {
                     if (returnNoticeText) {
-                        returnNoticeText.innerHTML = `<strong>Holiday Tour Round-Trip:</strong> Includes outbound journey & return transport back to <strong>${origin}</strong>.`;
+                        returnNoticeText.innerHTML = `Holiday tour round-trip, including return transport back to <strong>${escapeHtml(origin)}</strong>.`;
                     }
                     if (summaryTripRow && summaryTripBadge) {
                         summaryTripRow.style.removeProperty('display');
@@ -582,7 +592,7 @@
                     }
                 } else {
                     if (returnNoticeText) {
-                        returnNoticeText.innerHTML = `<strong>Round-Trip Ticket:</strong> Guaranteed return journey pass from <strong>${destination}</strong> ➔ <strong>${origin}</strong>.`;
+                        returnNoticeText.innerHTML = `Round-trip, with a guaranteed return pass from <strong>${escapeHtml(destination)}</strong> ➔ <strong>${escapeHtml(origin)}</strong>.`;
                     }
                     if (summaryTripRow && summaryTripBadge) {
                         summaryTripRow.style.removeProperty('display');
@@ -599,7 +609,7 @@
                 }
             } else {
                 if (returnNoticeText) {
-                    returnNoticeText.innerHTML = 'One-Way journey ticket.';
+                    returnNoticeText.innerHTML = 'One-way journey ticket.';
                 }
                 if (summaryTripRow) {
                     summaryTripRow.style.setProperty('display', 'none', 'important');
@@ -611,7 +621,7 @@
 
         function calculateDiscount(baseTotal) {
             if (!appliedPromo) return 0;
-            if (appliedPromo === 'ADVANCE15') {
+            if (appliedPromo === 'SMART15') {
                 return baseTotal * 0.15;
             } else if (appliedPromo === 'STUDENT2026') {
                 return baseTotal * 0.20;
@@ -685,6 +695,9 @@
         seatBtns.forEach(btn => {
             btn.addEventListener('click', function(e) {
                 e.preventDefault();
+                if (this.classList.contains('occupied')) {
+                    return; // sold or held by someone else
+                }
                 const seat = this.getAttribute('data-seat');
                 const allowedCount = parseInt(seatsSelect.value) || 1;
 
@@ -721,6 +734,60 @@
             });
         });
 
+        // ---------------------------------------------------------------
+        // Live seat map: mark seats sold or on hold for the chosen date
+        // ---------------------------------------------------------------
+        const seatMapPackageId = {{ ($package && !empty($package->id)) ? (int) $package->id : 'null' }};
+        const seatMapUrl = "{{ route('seat.map') }}";
+        const seatMapStatus = document.getElementById('seatMapStatus');
+
+        async function refreshSeatMap() {
+            if (!seatMapPackageId || !journeyDate || !journeyDate.value) {
+                return;
+            }
+            try {
+                const params = new URLSearchParams({ package_id: seatMapPackageId, date: journeyDate.value });
+                const res = await fetch(`${seatMapUrl}?${params}`, { headers: { 'Accept': 'application/json' } });
+                if (!res.ok) { throw new Error(res.status); }
+                const map = await res.json();
+                const sold = new Set(map.sold || []);
+                const held = new Set(map.held || []);
+
+                document.querySelectorAll('.seat-btn').forEach(btn => {
+                    const seat = btn.getAttribute('data-seat');
+                    const isSold = sold.has(seat);
+                    const isHeld = held.has(seat);
+                    btn.classList.toggle('occupied', isSold || isHeld);
+                    btn.classList.toggle('held', isHeld);
+                    btn.classList.toggle('available', !isSold && !isHeld);
+                    btn.title = isSold ? `Seat ${seat} is sold` : (isHeld ? `Seat ${seat} is on hold for another passenger` : `Seat ${seat}`);
+                });
+
+                const lost = selectedSeats.filter(seat => sold.has(seat) || held.has(seat));
+                if (lost.length) {
+                    selectedSeats = selectedSeats.filter(seat => !lost.includes(seat));
+                    renderSelectedSeats();
+                }
+
+                if (seatMapStatus) {
+                    seatMapStatus.innerHTML = lost.length
+                        ? `<span class="text-danger fw-semibold"><i class='bx bx-error-circle'></i> Seat(s) ${lost.join(', ')} were just taken. Please pick others.</span>`
+                        : `<span class="text-success"><i class='bx bx-refresh'></i> Live: ${sold.size} sold, ${held.size} on hold for this date.</span>`;
+                }
+            } catch (err) {
+                if (seatMapStatus) {
+                    seatMapStatus.innerHTML = `<span class="text-muted">Live seat availability is unavailable right now.</span>`;
+                }
+            }
+        }
+
+        if (journeyDate) {
+            journeyDate.addEventListener('change', refreshSeatMap);
+        }
+        refreshSeatMap();
+        // Holds expire over time, so keep the map fresh while the page is open.
+        setInterval(refreshSeatMap, 30000);
+
         // Clear Seats
         if (btnClearSeats) {
             btnClearSeats.addEventListener('click', function() {
@@ -750,9 +817,9 @@
                     return;
                 }
 
-                if (code === 'ADVANCE15') {
-                    appliedPromo = 'ADVANCE15';
-                    appliedPromoCode.value = 'ADVANCE15';
+                if (code === 'SMART15') {
+                    appliedPromo = 'SMART15';
+                    appliedPromoCode.value = 'SMART15';
                     promoFeedback.innerHTML = '<span class="text-success fw-bold"><i class="bx bx-check-circle"></i> 15% Discount Applied!</span>';
                 } else if (code === 'STUDENT2026') {
                     appliedPromo = 'STUDENT2026';
@@ -763,7 +830,7 @@
                     appliedPromoCode.value = 'VIVA500';
                     promoFeedback.innerHTML = '<span class="text-success fw-bold"><i class="bx bx-check-circle"></i> ৳500 Flat Capstone Discount Applied!</span>';
                 } else {
-                    promoFeedback.innerHTML = '<span class="text-danger"><i class="bx bx-error-circle"></i> Invalid coupon. Try STUDENT2026 or ADVANCE15</span>';
+                    promoFeedback.innerHTML = '<span class="text-danger"><i class="bx bx-error-circle"></i> Invalid coupon. Try STUDENT2026 or SMART15</span>';
                     appliedPromo = null;
                     appliedPromoCode.value = '';
                 }

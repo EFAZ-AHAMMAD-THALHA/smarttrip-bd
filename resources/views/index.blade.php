@@ -1,101 +1,93 @@
 @extends('layouts.app')
 
-@section('title', 'Advance Travel & Tourism | Smart Bus, Train & Tour Booking Platform')
+@section('title', 'SmartTrip BD | Smart Bus, Train & Tour Booking Platform')
 
 @section('content')
 
-<!-- MODERN HERO SECTION -->
+<!-- HERO -->
 <section class="modern-hero">
+    <!-- Rotating destination photos -->
+    <div class="hero-slides" aria-hidden="true">
+        <div class="hero-slide" style="background-image: url('{{ asset('assets/files/hero/sreemangal.jpg') }}');"></div>
+        <div class="hero-slide" style="background-image: url('{{ asset('assets/files/hero/sajek.jpg') }}');"></div>
+        <div class="hero-slide" style="background-image: url('{{ asset('assets/files/hero/ratargul.jpg') }}');"></div>
+        <div class="hero-slide" style="background-image: url('{{ asset('assets/files/hero/kuakata.jpg') }}');"></div>
+    </div>
     <div class="hero-glow"></div>
     <div class="hero-glow-secondary"></div>
 
+    <div class="hero-place" aria-hidden="true">
+        <span class="hero-place-tag"><i class='bx bxs-map'></i>Sreemangal tea gardens, Sylhet</span>
+        <span class="hero-place-tag"><i class='bx bxs-map'></i>Sajek Valley, Rangamati</span>
+        <span class="hero-place-tag"><i class='bx bxs-map'></i>Ratargul swamp forest, Sylhet</span>
+        <span class="hero-place-tag"><i class='bx bxs-map'></i>Kuakata sea beach, Patuakhali</span>
+    </div>
+
     <div class="container-xl position-relative" style="z-index: 2;">
         <div class="row align-items-center justify-content-between g-5">
-            <div class="col-lg-7 text-center text-lg-start">
-                <div class="d-inline-flex align-items-center gap-2 px-3 py-1.5 rounded-pill bg-white bg-opacity-10 border border-white border-opacity-20 text-white small fw-bold mb-4 shadow-sm">
-                    <span class="badge bg-primary text-white rounded-pill px-2 py-0.5">NEW</span>
-                    <span>Multi-Modal Intelligent Travel Ticketing System</span>
+            <div class="col-lg-7 col-xl-6 text-center text-lg-start">
+                <div class="hero-eyebrow mb-4">
+                    <span class="hero-eyebrow-tag">NEW</span>
+                    <span>Smart bus, train, flight &amp; tour booking</span>
                 </div>
 
-                <h1 class="display-4 fw-extrabold text-white mb-3" style="letter-spacing: -0.03em; line-height: 1.15;">
-                    Travel Across Bangladesh with <span style="background: linear-gradient(135deg, #38bdf8 0%, #818cf8 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">Ease & Confidence</span>
+                <h1 class="hero-title mb-3">
+                    Travel across Bangladesh with <span class="hero-highlight">ease &amp; confidence</span>
                 </h1>
 
-                <p class="lead text-slate-300 mb-4 pe-lg-5" style="color: #cbd5e1; font-size: 1.15rem; line-height: 1.6;">
-                    Reserve confirmed seats on top-tier AC buses, intercity express trains, and all-inclusive holiday packages with real-time seat availability and instant e-ticket issuance.
+                <p class="hero-lead mb-4">
+                    Book confirmed seats on AC buses, intercity trains, domestic flights and holiday packages, with live seat maps and instant <span class="text-nowrap">e-tickets</span>.
                 </p>
 
-                <!-- Hero Action Buttons -->
                 <div class="d-flex flex-wrap gap-3 mb-4 justify-content-center justify-content-lg-start">
-                    <a href="{{ route('explore') }}" class="btn btn-primary-gradient btn-lg px-4 py-2.5 rounded-pill shadow-lg d-inline-flex align-items-center gap-2">
+                    <a href="{{ route('explore') }}" class="btn btn-primary-gradient btn-lg px-4 rounded-pill d-inline-flex align-items-center gap-2">
                         <i class='bx bx-compass fs-4'></i>
-                        <span class="fw-bold">Explore All Trips</span>
+                        <span class="fw-bold">Explore all trips</span>
                     </a>
-                    <a href="{{ route('booking') }}" class="btn btn-outline-light btn-lg px-4 py-2.5 rounded-pill d-inline-flex align-items-center gap-2">
-                        <i class='bx bx-calendar-check fs-4'></i>
-                        <span>Book a Journey</span>
+                    <a href="{{ route('trip.finder') }}" class="btn btn-hero-ghost btn-lg px-4 rounded-pill d-inline-flex align-items-center gap-2">
+                        <i class='bx bx-wallet fs-4'></i>
+                        <span>Plan by budget</span>
                     </a>
                 </div>
 
-                <!-- Trust Stats Pill Bar -->
-                <div class="d-flex flex-wrap align-items-center justify-content-center justify-content-lg-start gap-4 pt-2">
-                    <div class="d-flex align-items-center gap-2">
-                        <i class='bx bxs-check-shield fs-4 text-warning'></i>
-                        <div class="text-start">
-                            <div class="fw-bold text-white small">100% Verified</div>
-                            <div class="small text-secondary" style="font-size: 0.75rem;">Licensed Fleets</div>
-                        </div>
+                <div class="hero-trust justify-content-center justify-content-lg-start">
+                    <div class="hero-trust-item">
+                        <span class="hero-trust-icon tone-sun"><i class='bx bxs-check-shield'></i></span>
+                        <div><strong>Verified operators</strong><small>Licensed fleets only</small></div>
                     </div>
-                    <div class="d-flex align-items-center gap-2">
-                        <i class='bx bxs-zap fs-4 text-info'></i>
-                        <div class="text-start">
-                            <div class="fw-bold text-white small">Instant Ticket</div>
-                            <div class="small text-secondary" style="font-size: 0.75rem;">SMS & Boarding Pass</div>
-                        </div>
+                    <div class="hero-trust-item">
+                        <span class="hero-trust-icon tone-sky"><i class='bx bxs-zap'></i></span>
+                        <div><strong>Instant e-ticket</strong><small>QR boarding pass</small></div>
                     </div>
-                    <div class="d-flex align-items-center gap-2">
-                        <i class='bx bxs-refresh fs-4 text-success'></i>
-                        <div class="text-start">
-                            <div class="fw-bold text-white small">Easy Refunds</div>
-                            <div class="small text-secondary" style="font-size: 0.75rem;">Hassle-Free Policy</div>
-                        </div>
+                    <div class="hero-trust-item">
+                        <span class="hero-trust-icon tone-mint"><i class='bx bx-refresh'></i></span>
+                        <div><strong>Easy refunds</strong><small>Cancel online</small></div>
                     </div>
                 </div>
             </div>
 
-            <!-- Right Hero Visual / Quick Actions Card -->
+            <!-- Live flight radar -->
             <div class="col-lg-5 d-none d-lg-block">
-                <div class="glass-radar-card p-4 rounded-4 shadow-2xl position-relative overflow-hidden">
-                    <div class="d-flex justify-content-between align-items-center mb-3">
-                        <div class="d-flex align-items-center gap-2">
-                            <span class="badge badge-neon-success rounded-pill px-3 py-1.5 fw-bold d-flex align-items-center gap-1.5">
-                                <span class="beacon-dot"></span>
-                                <i class='bx bx-radar me-0.5'></i>Live Flight & Fleet Radar
-                            </span>
-                            <button id="btnRefreshFlightStatus" class="btn btn-xs btn-outline-light rounded-circle p-1" title="Refresh Live Flight Status">
-                                <i class='bx bx-refresh fs-6'></i>
-                            </button>
+                <div class="glass-radar-card">
+                    <div class="fr-head">
+                        <div>
+                            <div class="fr-title"><span class="beacon-dot"></span>Live flight radar</div>
+                            <span id="flightLastUpdatedText" class="fr-updated"><i class='bx bx-time-five me-1'></i>Updated live</span>
                         </div>
-                        <span id="flightLastUpdatedText" class="text-white-50 small" style="font-size: 0.72rem;">
-                            <i class='bx bx-time-five me-1'></i>Updated Live
-                        </span>
-                    </div>
-
-                    <!-- Live Flight Quick Search Bar -->
-                    <div class="input-group input-group-sm mb-3">
-                        <span class="input-group-text bg-white bg-opacity-10 text-info border-white border-opacity-15">
-                            <i class='bx bxs-plane-alt'></i>
-                        </span>
-                        <input type="text" id="flightSearchInput" class="form-control bg-white bg-opacity-10 text-white border-white border-opacity-15 placeholder-white-50" placeholder="Search Flight No. (e.g. BG-401, BS-201)..." style="font-size: 0.8rem;">
-                        <button id="btnSearchFlight" class="btn btn-primary btn-sm px-3 fw-bold shadow-sm" type="button">
-                            <i class='bx bx-search-alt me-0.5'></i>Status
+                        <button id="btnRefreshFlightStatus" class="fr-refresh" type="button" title="Refresh flight status" aria-label="Refresh flight status">
+                            <i class='bx bx-refresh'></i>
                         </button>
                     </div>
 
-                    <!-- Dynamic Live Status Container -->
-                    <div id="liveFlightStatusContainer" style="min-height: 220px;">
-                        <div class="p-4 text-center text-white-50">
-                            <i class='bx bx-loader-alt bx-spin fs-2 mb-2 text-info d-block'></i>
+                    <div class="fr-search">
+                        <i class='bx bxs-plane-alt'></i>
+                        <input type="text" id="flightSearchInput" placeholder="Flight number, e.g. BG-401" aria-label="Search flight number">
+                        <button id="btnSearchFlight" type="button">Check status</button>
+                    </div>
+
+                    <div id="liveFlightStatusContainer">
+                        <div class="p-4 text-center fr-loading">
+                            <i class='bx bx-loader-alt bx-spin fs-2 mb-2 d-block'></i>
                             <span class="small">Connecting to live flight radar...</span>
                         </div>
                     </div>
@@ -105,146 +97,102 @@
     </div>
 </section>
 
-<!-- SMART SEARCH & FILTER WIDGET -->
+<!-- SEARCH -->
 <div class="container-xl" id="heroSearchForm">
     <div class="search-widget-card">
         <form action="{{ route('explore') }}" method="GET">
-            <div class="d-flex flex-wrap justify-content-between align-items-center border-bottom pb-3 mb-3 gap-2">
-                <div class="search-tabs">
-                    <ul class="nav nav-pills gap-2" role="tablist">
-                        <li class="nav-item">
-                            <input type="radio" class="btn-check" name="type" id="searchAll" value="all" checked>
-                            <label class="btn btn-sm btn-outline-primary rounded-pill px-3 fw-bold" for="searchAll">
-                                <i class='bx bx-grid-alt me-1'></i>All Modes
-                            </label>
-                        </li>
-                        <li class="nav-item">
-                            <input type="radio" class="btn-check" name="type" id="searchFlight" value="flight">
-                            <label class="btn btn-sm btn-outline-primary rounded-pill px-3 fw-bold" for="searchFlight">
-                                <i class='bx bxs-plane-alt me-1'></i>Air Flight
-                            </label>
-                        </li>
-                        <li class="nav-item">
-                            <input type="radio" class="btn-check" name="type" id="searchBus" value="bus">
-                            <label class="btn btn-sm btn-outline-primary rounded-pill px-3 fw-bold" for="searchBus">
-                                <i class='bx bx-bus me-1'></i>Luxury Bus
-                            </label>
-                        </li>
-                        <li class="nav-item">
-                            <input type="radio" class="btn-check" name="type" id="searchTrain" value="train">
-                            <label class="btn btn-sm btn-outline-primary rounded-pill px-3 fw-bold" for="searchTrain">
-                                <i class='bx bx-train me-1'></i>Express Train
-                            </label>
-                        </li>
-                        <li class="nav-item">
-                            <input type="radio" class="btn-check" name="type" id="searchTour" value="tour">
-                            <label class="btn btn-sm btn-outline-primary rounded-pill px-3 fw-bold" for="searchTour">
-                                <i class='bx bx-sun me-1'></i>Holiday Packages
-                            </label>
-                        </li>
-                    </ul>
-                </div>
+            <div class="sw-head">
+                <div class="sw-tabs" role="radiogroup" aria-label="Travel mode">
+                    <input type="radio" class="btn-check" name="type" id="searchAll" value="all" checked>
+                    <label class="sw-tab" for="searchAll"><i class='bx bx-grid-alt'></i>All</label>
 
-                <div class="text-muted small fw-medium">
-                    <i class='bx bx-shield-quarter text-success me-1 align-middle'></i>Guaranteed Seat Allocation
+                    <input type="radio" class="btn-check" name="type" id="searchFlight" value="flight">
+                    <label class="sw-tab" for="searchFlight"><i class='bx bxs-plane-alt'></i>Flights</label>
+
+                    <input type="radio" class="btn-check" name="type" id="searchBus" value="bus">
+                    <label class="sw-tab" for="searchBus"><i class='bx bx-bus'></i>Bus</label>
+
+                    <input type="radio" class="btn-check" name="type" id="searchTrain" value="train">
+                    <label class="sw-tab" for="searchTrain"><i class='bx bx-train'></i>Train</label>
+
+                    <input type="radio" class="btn-check" name="type" id="searchTour" value="tour">
+                    <label class="sw-tab" for="searchTour"><i class='bx bx-sun'></i>Holiday packages</label>
                 </div>
+                <div class="sw-note"><i class='bx bx-shield-quarter'></i>Guaranteed seat allocation</div>
             </div>
 
-            <div class="row g-3 align-items-end">
-                <!-- From (Departure) with Dropdown Suggestions -->
-                <div class="col-lg-3 col-md-6">
-                    <label class="form-label d-flex justify-content-between align-items-center">
-                        <span><i class='bx bx-radio-circle-marked text-primary me-1'></i>From (Departure)</span>
-                        <span class="text-primary small" style="font-size: 0.72rem; cursor: pointer;" onclick="document.getElementById('fromInput').focus()">Suggestions ▼</span>
-                    </label>
-                    <div class="city-autocomplete-wrapper">
-                        <div class="input-group">
-                            <span class="input-group-text bg-light text-primary border-end-0"><i class='bx bxs-navigation'></i></span>
-                            <input type="text" name="from" id="fromInput" class="form-control border-start-0 city-search-input" 
-                                   placeholder="Select or type departure..." autocomplete="off" value="{{ request('from', 'Dhaka') }}"
-                                   data-dropdown="fromDropdownHome">
-                            <button type="button" class="btn btn-light border border-start-0 text-muted city-dropdown-trigger" data-target="fromDropdownHome">
-                                <i class='bx bx-chevron-down'></i>
-                            </button>
-                        </div>
-                        <div class="city-suggestion-menu" id="fromDropdownHome">
-                            <div class="p-2 border-bottom bg-light d-flex justify-content-between align-items-center">
-                                <span class="small fw-bold text-muted text-uppercase" style="font-size: 0.7rem;">Popular Departure Hubs</span>
-                                <span class="badge bg-primary-subtle text-primary rounded-pill" style="font-size: 0.65rem;">Top Fleets</span>
-                            </div>
-                            <div class="city-suggestion-list"></div>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- To (Destination) with Dropdown Suggestions & Swap -->
-                <div class="col-lg-3 col-md-6">
-                    <div class="d-flex justify-content-between align-items-center mb-1">
-                        <label class="form-label mb-0">
-                            <i class='bx bxs-map-pin text-danger me-1'></i>To (Destination)
-                        </label>
-                        <button type="button" class="btn btn-link text-primary p-0 text-decoration-none small fw-semibold d-inline-flex align-items-center gap-1" onclick="swapCities('fromInput', 'toInput')" title="Swap Origin & Destination">
-                            <i class='bx bx-transfer-alt'></i> Swap
+            <div class="sw-row">
+                <!-- From -->
+                <div class="sw-field sw-from city-autocomplete-wrapper">
+                    <label class="sw-label" for="fromInput">From</label>
+                    <div class="sw-control">
+                        <i class='bx bx-radio-circle-marked sw-icon text-primary'></i>
+                        <input type="text" name="from" id="fromInput" class="sw-input city-search-input"
+                               placeholder="Departure city" autocomplete="off" value="{{ request('from', 'Dhaka') }}"
+                               data-dropdown="fromDropdownHome">
+                        <button type="button" class="sw-caret city-dropdown-trigger" data-target="fromDropdownHome" aria-label="Show departure suggestions">
+                            <i class='bx bx-chevron-down'></i>
                         </button>
                     </div>
-                    <div class="city-autocomplete-wrapper">
-                        <div class="input-group">
-                            <span class="input-group-text bg-light text-danger border-end-0"><i class='bx bxs-map'></i></span>
-                            <input type="text" name="to" id="toInput" class="form-control border-start-0 city-search-input" 
-                                   placeholder="Select or type destination..." autocomplete="off" value="{{ request('to') }}"
-                                   data-dropdown="toDropdownHome">
-                            <button type="button" class="btn btn-light border border-start-0 text-muted city-dropdown-trigger" data-target="toDropdownHome">
-                                <i class='bx bx-chevron-down'></i>
-                            </button>
+                    <div class="city-suggestion-menu" id="fromDropdownHome">
+                        <div class="p-2 border-bottom bg-light d-flex justify-content-between align-items-center">
+                            <span class="small fw-bold text-muted text-uppercase" style="font-size: 0.7rem;">Popular departure hubs</span>
+                            <span class="badge bg-primary-subtle text-primary rounded-pill" style="font-size: 0.65rem;">Top fleets</span>
                         </div>
-                        <div class="city-suggestion-menu" id="toDropdownHome">
-                            <div class="p-2 border-bottom bg-light d-flex justify-content-between align-items-center">
-                                <span class="small fw-bold text-muted text-uppercase" style="font-size: 0.7rem;">Popular Destinations</span>
-                                <span class="badge bg-success-subtle text-success rounded-pill" style="font-size: 0.65rem;">Hot Routes</span>
-                            </div>
-                            <div class="city-suggestion-list"></div>
-                        </div>
+                        <div class="city-suggestion-list"></div>
                     </div>
                 </div>
 
-                <!-- Max Budget Range -->
-                <div class="col-lg-3 col-md-6">
-                    <label class="form-label">
-                        <i class='bx bx-wallet text-success me-1'></i>Max Budget: ৳<span id="priceDisplay">15,000</span>
+                <button type="button" class="sw-swap" onclick="swapCities('fromInput', 'toInput')" title="Swap origin and destination" aria-label="Swap origin and destination">
+                    <i class='bx bx-transfer-alt'></i>
+                </button>
+
+                <!-- To -->
+                <div class="sw-field sw-to city-autocomplete-wrapper">
+                    <label class="sw-label" for="toInput">To</label>
+                    <div class="sw-control">
+                        <i class='bx bxs-map-pin sw-icon text-coral'></i>
+                        <input type="text" name="to" id="toInput" class="sw-input city-search-input"
+                               placeholder="Where to?" autocomplete="off" value="{{ request('to') }}"
+                               data-dropdown="toDropdownHome">
+                        <button type="button" class="sw-caret city-dropdown-trigger" data-target="toDropdownHome" aria-label="Show destination suggestions">
+                            <i class='bx bx-chevron-down'></i>
+                        </button>
+                    </div>
+                    <div class="city-suggestion-menu" id="toDropdownHome">
+                        <div class="p-2 border-bottom bg-light d-flex justify-content-between align-items-center">
+                            <span class="small fw-bold text-muted text-uppercase" style="font-size: 0.7rem;">Popular destinations</span>
+                            <span class="badge bg-success-subtle text-success rounded-pill" style="font-size: 0.65rem;">Hot routes</span>
+                        </div>
+                        <div class="city-suggestion-list"></div>
+                    </div>
+                </div>
+
+                <!-- Budget -->
+                <div class="sw-field sw-budget">
+                    <label class="sw-label" for="budgetRange">
+                        <span>Max budget</span>
+                        <span class="sw-budget-value">৳<span id="priceDisplay">15,000</span></span>
                     </label>
-                    <input type="range" name="max_price" class="form-range" min="500" max="30000" step="500" value="15000"
+                    <input type="range" id="budgetRange" name="max_price" class="form-range" min="500" max="30000" step="500" value="15000"
                            oninput="document.getElementById('priceDisplay').innerText = parseInt(this.value).toLocaleString()">
+                    <div class="sw-range-scale"><span>৳500</span><span>৳30,000</span></div>
                 </div>
 
-                <!-- Submit Button -->
-                <div class="col-lg-3 col-md-6">
-                    <button type="submit" class="btn btn-primary-gradient w-100 py-2.5">
-                        <i class='bx bx-search-alt-2 fs-5'></i>
-                        <span>Search Tickets</span>
-                    </button>
-                </div>
-            </div>
-
-            <!-- Quick Popular Route Chips -->
-            <div class="d-flex flex-wrap align-items-center gap-2 mt-3 pt-3 border-top small text-secondary">
-                <span class="fw-bold text-dark"><i class='bx bx-trending-up text-primary me-1'></i>Popular Routes:</span>
-                <button type="button" class="btn btn-sm btn-light border rounded-pill px-2.5 py-0.5 small fw-medium" onclick="setQuickRoute('Dhaka', 'Cox\'s Bazar')">
-                    Dhaka ➔ Cox's Bazar
-                </button>
-                <button type="button" class="btn btn-sm btn-light border rounded-pill px-2.5 py-0.5 small fw-medium" onclick="setQuickRoute('Dhaka', 'Sylhet')">
-                    Dhaka ➔ Sylhet
-                </button>
-                <button type="button" class="btn btn-sm btn-light border rounded-pill px-2.5 py-0.5 small fw-medium" onclick="setQuickRoute('Dhaka', 'Chattogram')">
-                    Dhaka ➔ Chattogram
-                </button>
-                <button type="button" class="btn btn-sm btn-light border rounded-pill px-2.5 py-0.5 small fw-medium" onclick="setQuickRoute('Dhaka', 'Sajek Valley')">
-                    Dhaka ➔ Sajek Valley
-                </button>
-                <button type="button" class="btn btn-sm btn-light border rounded-pill px-2.5 py-0.5 small fw-medium" onclick="setQuickRoute('Dhaka', 'Rajshahi')">
-                    Dhaka ➔ Rajshahi
+                <button type="submit" class="btn btn-primary-gradient sw-submit">
+                    <i class='bx bx-search-alt-2'></i>
+                    <span>Search</span>
                 </button>
             </div>
 
+            <div class="sw-popular">
+                <span class="sw-popular-label"><i class='bx bx-trending-up'></i>Popular:</span>
+                <button type="button" class="sw-chip" onclick="setQuickRoute('Dhaka', 'Cox\'s Bazar')">Dhaka → Cox's Bazar</button>
+                <button type="button" class="sw-chip" onclick="setQuickRoute('Dhaka', 'Sylhet')">Dhaka → Sylhet</button>
+                <button type="button" class="sw-chip" onclick="setQuickRoute('Dhaka', 'Chattogram')">Dhaka → Chattogram</button>
+                <button type="button" class="sw-chip" onclick="setQuickRoute('Dhaka', 'Sajek Valley')">Dhaka → Sajek Valley</button>
+                <button type="button" class="sw-chip" onclick="setQuickRoute('Dhaka', 'Rajshahi')">Dhaka → Rajshahi</button>
+            </div>
         </form>
     </div>
 </div>
@@ -298,6 +246,26 @@
                     <p class="text-secondary small mb-0">
                         Dedicated passenger support hotline ready to assist with routing, stations, and luggage inquiries.
                     </p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- BUDGET TRIP FINDER PROMO -->
+<section class="pb-5">
+    <div class="container-xl">
+        <div class="trip-finder-promo rounded-4 p-4 p-md-5 position-relative overflow-hidden">
+            <div class="row align-items-center g-4 position-relative" style="z-index: 2;">
+                <div class="col-lg-8">
+                    <span class="badge bg-white text-dark rounded-pill px-3 py-1.5 fw-bold mb-3"><i class='bx bx-wallet me-1 text-primary'></i>NEW · Budget Trip Finder</span>
+                    <h2 class="fw-bold text-white mb-2">Have ৳10,000 and a free weekend?</h2>
+                    <p class="text-white mb-0" style="opacity: 0.9;">Enter your budget, group size and days. SmartTrip BD costs every bus, train, flight and tour, stay and food included, and shows where you can go.</p>
+                </div>
+                <div class="col-lg-4 text-lg-end">
+                    <a href="{{ route('trip.finder', ['budget' => 10000, 'travellers' => 2, 'days' => 2, 'from' => 'Dhaka', 'comfort' => 'budget', 'mode' => 'any']) }}" class="btn btn-light btn-lg rounded-pill px-4 fw-bold text-dark shadow">
+                        Find my trip <i class='bx bx-right-arrow-alt'></i>
+                    </a>
                 </div>
             </div>
         </div>
@@ -556,20 +524,29 @@
     </div>
 </section>
 
-<!-- CALL TO ACTION -->
-<section class="py-5" style="background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%); color: #ffffff;">
-    <div class="container-xl text-center py-4">
-        <h2 class="display-6 fw-bold text-white mb-3">Ready to Embark on Your Next Adventure?</h2>
-        <p class="text-slate-300 mb-4 mx-auto" style="max-width: 600px; color: #cbd5e1;">
-            Join over 50,000 satisfied travelers. Sign in or register in 30 seconds and secure your digital boarding pass instantly.
-        </p>
-        <div class="d-flex justify-content-center flex-wrap gap-3">
-            <a href="{{ route('explore') }}" class="btn btn-primary-gradient px-4 py-2.5 rounded-pill fw-bold">
-                <i class='bx bx-search'></i> Find Your Ticket
-            </a>
-            <a href="{{ route('register') }}" class="btn btn-outline-light px-4 py-2.5 rounded-pill fw-bold">
-                Create Free Account
-            </a>
+<!-- CALL TO ACTION (overlaps the footer) -->
+<section class="home-cta" id="get-started">
+    <div class="container-xl">
+        <div class="cta-card" style="--cta-photo: url('{{ asset('assets/files/hero/sajek.jpg') }}');">
+            <div class="row align-items-center g-4 position-relative">
+                <div class="col-lg-7 text-center text-lg-start">
+                    <span class="cta-kicker"><i class='bx bxs-plane-take-off'></i>Your next trip starts here</span>
+                    <h2 class="cta-title">Ready for your next adventure?</h2>
+                    <p class="cta-text mb-0">
+                        Join over 50,000 travellers. Create an account in 30 seconds, pick your seat on a live map and get your boarding pass instantly.
+                    </p>
+                </div>
+                <div class="col-lg-5">
+                    <div class="d-flex flex-column flex-sm-row flex-lg-column gap-3 justify-content-center align-items-stretch align-items-sm-center align-items-lg-end cta-actions">
+                        <a href="{{ route('explore') }}" class="btn btn-primary-gradient btn-lg rounded-pill px-4 d-inline-flex align-items-center justify-content-center gap-2">
+                            <i class='bx bx-search-alt-2'></i><span class="fw-bold">Find your ticket</span>
+                        </a>
+                        <a href="{{ route('register') }}" class="btn btn-cta-light btn-lg rounded-pill px-4 d-inline-flex align-items-center justify-content-center gap-2">
+                            <span class="fw-bold">Create free account</span><i class='bx bx-right-arrow-alt'></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
         </div>
     </div>
 </section>

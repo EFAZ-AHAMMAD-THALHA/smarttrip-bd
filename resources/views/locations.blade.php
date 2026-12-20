@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('title', 'Iconic Destinations | Advance Travel & Tourism')
+@section('title', 'Iconic Destinations | SmartTrip BD')
 
 @section('content')
 

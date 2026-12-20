@@ -24,7 +24,7 @@
         <div class="card-custom d-flex align-items-center justify-content-between p-4">
             <div>
                 <span class="text-muted fw-bold small text-uppercase" style="font-size: 0.72rem;">Total Revenue</span>
-                <h2 class="fw-bold text-success mb-0 mt-1">৳{{ number_format($totalRevenue, 0) }}</h2>
+                <h2 class="fw-bold text-success mb-0 mt-1 text-nowrap" style="font-size: clamp(1.35rem, 1.6vw, 1.75rem);">৳{{ number_format($totalRevenue, 0) }}</h2>
             </div>
             <div class="bg-success bg-opacity-10 p-3 rounded-4 text-success fs-2">
                 <i class='bx bxs-badge-dollar'></i>
@@ -110,6 +110,10 @@
                                 <span class="badge bg-danger px-2.5 py-1 rounded-pill">Cancelled</span>
                             @elseif($booking->status === 'confirmed')
                                 <span class="badge bg-success px-2.5 py-1 rounded-pill">Confirmed</span>
+                            @elseif($booking->status === 'expired')
+                                <span class="badge bg-secondary px-2.5 py-1 rounded-pill">Hold expired</span>
+                            @elseif($booking->status === 'pending')
+                                <span class="badge bg-warning text-dark px-2.5 py-1 rounded-pill">On hold</span>
                             @else
                                 <span class="badge bg-warning text-dark px-2.5 py-1 rounded-pill">{{ ucfirst($booking->status) }}</span>
                             @endif

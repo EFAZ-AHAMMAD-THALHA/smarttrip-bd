@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('title', 'My Traveler Profile & Settings | Advance Travel')
+@section('title', 'My Traveler Profile & Settings | SmartTrip BD')
 
 @section('content')
 <div class="py-5 bg-slate-50">

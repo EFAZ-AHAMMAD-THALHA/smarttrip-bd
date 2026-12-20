@@ -1,5 +1,5 @@
 /**
- * Advance Travel & Tourism - Client-side Password Strength & Validation Script
+ * SmartTrip BD - Client-side Password Strength & Validation Script
  * Enhances user experience with real-time requirements checklist, strength meter, and password visibility toggles.
  */
 

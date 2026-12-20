@@ -20,7 +20,8 @@ class User extends Authenticatable
         'address',
         'emergency_contact',
         'password',
-        'is_admin', 
+        // is_admin is deliberately not fillable: it can only be set on purpose
+        // (seeder or forceFill), never from request data.
     ];
 
     /**

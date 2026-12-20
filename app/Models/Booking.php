@@ -9,6 +9,12 @@ class Booking extends Model
 {
     use HasFactory;
 
+    public const STATUS_PENDING = 'pending';     // seats on hold, waiting for payment
+    public const STATUS_CONFIRMED = 'confirmed';
+    public const STATUS_COMPLETED = 'completed';
+    public const STATUS_CANCELLED = 'cancelled';
+    public const STATUS_EXPIRED = 'expired';     // hold ran out before payment
+
     protected $fillable = [
         'user_id',
         'package_id',
@@ -35,6 +41,7 @@ class Booking extends Model
         'unit_price',
         'total_price',
         'status',
+        'hold_expires_at',
         'payment_status',
         'refund_status',
         'cancellation_reason',
@@ -51,6 +58,7 @@ class Booking extends Model
         'return_date' => 'date',
         'check_in_date' => 'date',
         'check_out_date' => 'date',
+        'hold_expires_at' => 'datetime',
         'unit_price' => 'decimal:2',
         'discount_amount' => 'decimal:2',
         'total_price' => 'decimal:2',
@@ -80,6 +88,46 @@ class Booking extends Model
             return false;
         }
 
-        return $this->status !== 'cancelled' && \Carbon\Carbon::parse($travelDate)->startOfDay()->greaterThanOrEqualTo(\Carbon\Carbon::today());
+        return ! in_array($this->status, [self::STATUS_CANCELLED, self::STATUS_EXPIRED], true)
+            && \Carbon\Carbon::parse($travelDate)->startOfDay()->greaterThanOrEqualTo(\Carbon\Carbon::today());
+    }
+
+    /**
+     * Seats are reserved and the hold has not run out yet.
+     */
+    public function isOnHold(): bool
+    {
+        return $this->status === self::STATUS_PENDING
+            && $this->hold_expires_at !== null
+            && $this->hold_expires_at->isFuture();
+    }
+
+    /**
+     * Still pending and unpaid, but the hold time has passed.
+     */
+    public function holdHasExpired(): bool
+    {
+        return $this->status === self::STATUS_PENDING
+            && $this->payment_status !== 'paid'
+            && $this->hold_expires_at !== null
+            && ! $this->hold_expires_at->isFuture();
+    }
+
+    public function holdSecondsLeft(): int
+    {
+        if (! $this->isOnHold()) {
+            return 0;
+        }
+
+        return (int) max(0, now()->diffInSeconds($this->hold_expires_at, false));
+    }
+
+    /**
+     * Payment (online or cash) confirms the booking and ends the hold.
+     */
+    public function confirmHold(): void
+    {
+        $this->status = self::STATUS_CONFIRMED;
+        $this->hold_expires_at = null;
     }
 }

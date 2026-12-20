@@ -9,6 +9,7 @@ use App\Http\Controllers\SslCommerzPaymentController;
 use App\Http\Controllers\AdminController;
 use App\Http\Controllers\Admin\PackageController;
 use App\Http\Controllers\ProfileController;
+use App\Http\Controllers\TripFinderController;
 
 /*
 |--------------------------------------------------------------------------
@@ -21,10 +22,18 @@ Route::get('/package', [PageController::class, 'package'])->name('package');
 Route::get('/locations', [PageController::class, 'locations'])->name('locations');
 Route::get('/info', [PageController::class, 'info'])->name('info');
 Route::get('/contact', [PageController::class, 'contact'])->name('contact');
+Route::view('/terms', 'legal.terms')->name('terms');
+Route::view('/privacy', 'legal.privacy')->name('privacy');
 Route::post('/contact-message', [ContactMessageController::class, 'store'])->name('contact.store');
 
 // Live Dynamic Flight Status API Endpoint
 Route::get('/api/flight-status', [PageController::class, 'liveFlightStatus'])->name('flight.status');
+
+// Live seat map (sold + held seats) for the booking page
+Route::get('/api/seat-map', [BookingController::class, 'seatMap'])->name('seat.map');
+
+// Budget Trip Finder
+Route::get('/trip-finder', [TripFinderController::class, 'index'])->name('trip.finder');
 
 // Public Ticket & Boarding Pass QR Verification Portal
 Route::get('/verify-ticket/{code?}', [BookingController::class, 'verifyTicket'])->name('booking.verify');
@@ -84,7 +93,7 @@ Route::middleware('auth')->group(function () {
     Route::post('/payment/cash/{booking}', [SslCommerzPaymentController::class, 'cashOnBoarding'])->name('payment.cash');
 
     // 5. Logout
-    Route::match(['get', 'post'], '/logout', [AuthController::class, 'logout'])->name('logout');
+    Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
 });
 
 /*
@@ -101,6 +110,7 @@ Route::middleware(['auth', 'is_admin'])
         });
 
         Route::get('/dashboard', [AdminController::class, 'index'])->name('admin.dashboard');
+        Route::get('/analytics', [AdminController::class, 'analytics'])->name('admin.analytics');
 
         Route::resource('packages', PackageController::class);
 

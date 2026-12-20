@@ -6,6 +6,8 @@ use App\Models\User;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Hash;
+use Illuminate\Support\Facades\RateLimiter;
+use Illuminate\Support\Str;
 use Illuminate\Validation\Rules\Password;
 
 class AuthController extends Controller
@@ -54,14 +56,13 @@ class AuthController extends Controller
             'email'    => $validated['email'],
             'phone'    => $validated['phone'] ?? null,
             'password' => Hash::make($validated['password']),
-            'is_admin' => false,
         ]);
 
         // Automatically log in the user after registration
         Auth::login($user);
         $request->session()->regenerate();
 
-        return redirect()->route('home')->with('success', 'Registration successful! Welcome to Advance Travel.');
+        return redirect()->route('home')->with('success', 'Registration successful! Welcome to SmartTrip BD.');
     }
 
     // Handle login attempt
@@ -74,7 +75,18 @@ class AuthController extends Controller
 
         $remember = $request->boolean('remember');
 
+        // 5 wrong passwords per email and IP address, then a 1-minute wait.
+        $throttleKey = 'login:' . Str::lower($credentials['email']) . '|' . $request->ip();
+        if (RateLimiter::tooManyAttempts($throttleKey, 5)) {
+            $seconds = RateLimiter::availableIn($throttleKey);
+
+            return back()
+                ->withErrors(['email' => "Too many sign-in attempts. Please try again in {$seconds} seconds."])
+                ->onlyInput('email');
+        }
+
         if (Auth::attempt($credentials, $remember)) {
+            RateLimiter::clear($throttleKey);
             $request->session()->regenerate();
             $user = Auth::user();
 
@@ -84,6 +96,8 @@ class AuthController extends Controller
 
             return redirect()->intended(route('home'))->with('success', 'Logged in successfully as ' . $user->name . '!');
         }
+
+        RateLimiter::hit($throttleKey, 60);
 
         return back()
             ->withErrors(['email' => 'Invalid email or password. Please try again.'])

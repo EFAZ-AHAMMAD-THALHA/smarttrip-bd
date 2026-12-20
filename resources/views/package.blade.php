@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('title', 'Holiday Tour Packages | Advance Travel & Tourism')
+@section('title', 'Holiday Tour Packages | SmartTrip BD')
 
 @section('content')
 
@@ -23,14 +23,14 @@
         </div>
 
         <!-- Promo Banner -->
-        <div class="rounded-4 p-4 mb-5 text-white position-relative overflow-hidden shadow-sm" style="background: linear-gradient(135deg, #1e3a8a 0%, #2563eb 100%);">
+        <div class="rounded-4 p-4 mb-5 text-white position-relative overflow-hidden shadow-sm" style="background: linear-gradient(135deg, #134e4a 0%, #0d9488 100%);">
             <div class="row align-items-center justify-content-between g-3 position-relative" style="z-index: 2;">
                 <div class="col-md-8">
                     <span class="badge bg-warning text-dark px-3 py-1 rounded-pill fw-bold small text-uppercase mb-2">
                         🔥 Special Discount
                     </span>
-                    <h4 class="fw-bold mb-1">Get 15% Off Your Next Group Tour</h4>
-                    <p class="small text-white-50 mb-0">Use promo code <strong class="text-white">ADVANCE15</strong> at checkout for instant deduction on all weekend packages.</p>
+                    <h4 class="fw-bold mb-1 text-white">Get 15% Off Your Next Group Tour</h4>
+                    <p class="small text-white-50 mb-0">Use promo code <strong class="text-white">SMART15</strong> at checkout for instant deduction on all weekend packages.</p>
                 </div>
                 <div class="col-md-4 text-md-end">
                     <a href="{{ route('explore', ['type' => 'tour']) }}" class="btn btn-warning px-4 py-2 rounded-pill fw-bold text-dark shadow-sm">

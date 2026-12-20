@@ -22,7 +22,7 @@ class TravelPlatformTest extends TestCase
     {
         parent::setUp();
 
-        $this->admin = User::create([
+        $this->admin = User::forceCreate([
             'name'     => 'Admin User',
             'email'    => 'admin@travel.com',
             'phone'    => '01700000000',
@@ -30,7 +30,7 @@ class TravelPlatformTest extends TestCase
             'is_admin' => true,
         ]);
 
-        $this->traveler = User::create([
+        $this->traveler = User::forceCreate([
             'name'     => 'Efaz Traveler',
             'email'    => 'user@travel.com',
             'phone'    => '01812345678',
@@ -56,7 +56,7 @@ class TravelPlatformTest extends TestCase
     {
         $response = $this->get('/');
         $response->assertStatus(200);
-        $response->assertSee('Advance Travel');
+        $response->assertSee('SmartTrip BD');
 
         $explore = $this->get('/explore');
         $explore->assertStatus(200);
@@ -139,7 +139,9 @@ class TravelPlatformTest extends TestCase
         $booking = Booking::first();
         $this->assertEquals(3200.00, $booking->total_price); // 1600 * 2
         $this->assertEquals('unpaid', $booking->payment_status);
-        $this->assertEquals('confirmed', $booking->status);
+        // New bookings hold their seats until payment (see SmartFeaturesTest)
+        $this->assertEquals(Booking::STATUS_PENDING, $booking->status);
+        $this->assertNotNull($booking->hold_expires_at);
         $this->assertStringStartsWith('TKT-', $booking->booking_code);
 
         $response->assertRedirect(route('payment.checkout', $booking->id));
@@ -278,13 +280,8 @@ class TravelPlatformTest extends TestCase
             'payment_status' => 'unpaid',
         ]);
 
-        // SSLCommerz POST callback (received as unauthenticated cross-site POST)
-        $response = $this->post('/success', [
-            'tran_id' => 'TRX_TEST_SUCCESS_1',
-            'amount'  => 1600.00,
-            'value_a' => $booking->id,
-            'value_b' => $booking->user_id,
-        ]);
+        // Demo gateway POST callback, received without a session (cross-site)
+        $response = $this->payWithDemoGateway($booking, 'TRX_TEST_SUCCESS_1');
 
         $booking->refresh();
         $this->assertEquals('paid', $booking->payment_status);
@@ -295,18 +292,19 @@ class TravelPlatformTest extends TestCase
             'amount'  => 1600.00,
         ]);
 
-        // CRITICAL CHECK: Ensure user is authenticated into session and not logged out
-        $this->assertAuthenticatedAs($this->traveler);
+        // The callback never logs anyone in; it sends the user to their ticket,
+        // which asks them to sign in if the session was lost on the way back.
+        $this->assertGuest();
         $response->assertRedirect(route('booking.ticket', $booking->id));
 
-        // Follow redirect and ensure ticket view renders HTTP 200 without redirecting to login
-        $followResponse = $this->get(route('booking.ticket', $booking->id));
-        $followResponse->assertOk();
-        $followResponse->assertSee($booking->booking_code);
+        $this->actingAs($this->traveler)
+            ->get(route('booking.ticket', $booking->id))
+            ->assertOk()
+            ->assertSee($booking->booking_code);
     }
 
-    /** 11. Test Payment Cancel keeps user authenticated and returns to checkout */
-    public function test_payment_cancel_keeps_user_authenticated(): void
+    /** 11. Payment cancel returns to checkout and logs nobody in */
+    public function test_payment_cancel_returns_to_checkout_without_logging_in(): void
     {
         $booking = Booking::create([
             'user_id'        => $this->traveler->id,
@@ -323,16 +321,13 @@ class TravelPlatformTest extends TestCase
             'status'         => 'confirmed',
             'payment_status' => 'unpaid',
         ]);
+        $this->startPayment($booking, 'TRX_TEST_CANCEL_1');
 
-        $response = $this->post('/cancel', [
-            'tran_id' => 'TRX_TEST_CANCEL_1',
-            'amount'  => 1600.00,
-            'value_a' => $booking->id,
-            'value_b' => $booking->user_id,
-        ]);
+        $response = $this->post('/cancel', ['tran_id' => 'TRX_TEST_CANCEL_1']);
 
-        $this->assertAuthenticatedAs($this->traveler);
+        $this->assertGuest();
         $response->assertRedirect(route('payment.checkout', $booking->id));
+        $this->assertDatabaseHas('payments', ['tran_id' => 'TRX_TEST_CANCEL_1', 'status' => 'Cancelled']);
     }
 
     /** 12. Test Explore Alias Search & Sorting */

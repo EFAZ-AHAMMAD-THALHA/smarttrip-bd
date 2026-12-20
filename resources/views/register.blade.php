@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('title', 'Create Account | Advance Travel & Tourism')
+@section('title', 'Create Account | SmartTrip BD')
 
 @section('content')
 
@@ -9,14 +9,14 @@
         <div class="row justify-content-center">
             <div class="col-lg-6 col-md-8 col-sm-10">
 
-                <div class="bg-white rounded-4 border p-4 p-md-5 shadow-lg">
+                <div class="bg-white rounded-4 border p-4 p-md-5 shadow-lg auth-card">
                     <!-- Brand Icon & Title -->
                     <div class="text-center mb-4">
                         <div class="brand-icon-box mx-auto mb-3" style="width: 48px; height: 48px; font-size: 1.5rem;">
                             <i class='bx bx-user-plus'></i>
                         </div>
                         <h3 class="fw-bold mb-1">Create Traveler Account</h3>
-                        <p class="text-secondary small mb-0">Join Advance Travel to book tickets and manage itineraries</p>
+                        <p class="text-secondary small mb-0">Join SmartTrip BD to book tickets and manage itineraries</p>
                     </div>
 
                     {{-- Global Status --}}
@@ -45,7 +45,7 @@
                             <label class="form-label" for="name">Full Name <span class="text-danger">*</span></label>
                             <div class="input-group">
                                 <span class="input-group-text bg-light text-secondary"><i class='bx bx-user'></i></span>
-                                <input type="text" id="name" name="name" class="form-control" value="{{ old('name') }}" placeholder="e.g. Tanvir Ahmed" required autofocus>
+                                <input type="text" id="name" name="name" class="form-control" value="{{ old('name') }}" placeholder="e.g. John Doe" required autofocus>
                             </div>
                         </div>
 
@@ -82,7 +82,7 @@
                             <div class="col-md-6">
                                 <label class="form-label" for="password_confirmation">Confirm Password <span class="text-danger">*</span></label>
                                 <div class="input-group">
-                                    <span class="input-group-text bg-light text-secondary"><i class='bx bx-lock-check'></i></span>
+                                    <span class="input-group-text bg-light text-secondary"><i class='bx bx-check-shield'></i></span>
                                     <input type="password" id="password_confirmation" name="password_confirmation" class="form-control" placeholder="Re-enter password" required>
                                     <button class="btn btn-outline-secondary toggle-password-btn" type="button" data-target="password_confirmation" title="Toggle password visibility">
                                         <i class='bx bx-hide'></i>
@@ -116,7 +116,7 @@
                             <div class="form-check">
                                 <input class="form-check-input" type="checkbox" name="terms" value="1" id="terms" {{ old('terms') ? 'checked' : '' }} required>
                                 <label class="form-check-label small text-secondary" for="terms">
-                                    I agree to the <a href="#" class="text-primary fw-semibold">Terms of Service</a> & <a href="#" class="text-primary fw-semibold">Privacy Policy</a>
+                                    I agree to the <a href="{{ route('terms') }}" target="_blank" rel="noopener" class="text-primary fw-semibold">Terms of Service</a> & <a href="{{ route('privacy') }}" target="_blank" rel="noopener" class="text-primary fw-semibold">Privacy Policy</a>
                                 </label>
                             </div>
                         </div>

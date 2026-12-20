@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('title', 'Contact Support & Inquiries | Advance Travel & Tourism')
+@section('title', 'Contact Support & Inquiries | SmartTrip BD')
 
 @section('content')
 
@@ -16,7 +16,7 @@
                 </ol>
             </nav>
             <span class="badge badge-pill badge-bus mb-2">24/7 Passenger Care</span>
-            <h1 class="display-6 fw-bold mb-2">Get in Touch with Advance Travel</h1>
+            <h1 class="display-6 fw-bold mb-2">Get in Touch with SmartTrip BD</h1>
             <p class="text-secondary small">
                 Have an inquiry about routing, station pickups, ticket cancellations, or refund status? Our team is available 24/7.
             </p>
@@ -45,7 +45,7 @@
                         </div>
                         <div>
                             <div class="fw-bold text-dark">Official Inquiries</div>
-                            <div class="text-secondary small">support@advancetravel.com</div>
+                            <div class="text-secondary small">support@smarttripbd.com</div>
                             <div class="text-muted small">Response time within 2 hours</div>
                         </div>
                     </div>
@@ -108,7 +108,7 @@
                         <div class="row g-3 mb-3">
                             <div class="col-md-6">
                                 <label class="form-label">Your Name <span class="text-danger">*</span></label>
-                                <input type="text" class="form-control" name="name" value="{{ old('name', auth()->check() ? auth()->user()->name : '') }}" required placeholder="e.g. Tanvir Ahmed">
+                                <input type="text" class="form-control" name="name" value="{{ old('name', auth()->check() ? auth()->user()->name : '') }}" required placeholder="e.g. John Doe">
                             </div>
 
                             <div class="col-md-6">
