@@ -139,13 +139,6 @@
                     </div>
                 </div>
             </div>
-
-            <!-- Acknowledgement -->
-            <p class="text-center text-secondary small mt-4 mb-0 mx-auto" style="max-width: 680px;">
-                <i class='bx bx-info-circle me-1'></i>
-                Acknowledgement: SmartTrip BD is a rebranded and extended version of an earlier CSE group project
-                developed with Md. Amir Shorif Misty and Md. Abdur Rakib.
-            </p>
         </div>
 
     </div>

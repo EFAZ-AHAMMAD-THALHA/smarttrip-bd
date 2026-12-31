@@ -7,9 +7,6 @@ digital e-tickets, QR ticket verification and an admin portal.
 Developer: **Md. Efaz Ahammad Thalha** (Full-Stack Developer), Department of Computer
 Science & Engineering, Sonargaon University.
 
-> Acknowledgement: SmartTrip BD is a rebranded and extended version of an earlier CSE
-> group project developed with Md. Amir Shorif Misty and Md. Abdur Rakib.
-
 ## Features
 
 - Search and filter bus, train, flight and tour services by route, budget and type
